@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Code, Images, X, FolderOpen } from 'lucide-react';
 
@@ -348,6 +348,36 @@ export default function Projects() {
   const sectionRef = useRef(null);
   const timersRef = useRef({});
 
+  const triggerCompilation = (project) => {
+    if (timersRef.current[project.id]) {
+      clearInterval(timersRef.current[project.id].interval);
+      clearTimeout(timersRef.current[project.id].timeout);
+    }
+
+    const fullCode = project.codeSnippet;
+    let currentLength = 0;
+    setCompiledProjects(prev => ({ ...prev, [project.id]: false }));
+    setCompilingState(prev =>   ({ ...prev, [project.id]: 'typing' }));
+
+    const interval = setInterval(() => {
+      currentLength += 4;
+      if (currentLength >= fullCode.length) {
+        clearInterval(interval);
+        setTypingText(prev =>     ({ ...prev, [project.id]: fullCode }));
+        setCompilingState(prev => ({ ...prev, [project.id]: 'compiling' }));
+        const timeout = setTimeout(() => {
+          setCompilingState(prev => ({ ...prev, [project.id]: 'done' }));
+          setCompiledProjects(prev => ({ ...prev, [project.id]: true }));
+        }, 1200);
+        timersRef.current[project.id] = { ...timersRef.current[project.id], timeout };
+      } else {
+        setTypingText(prev => ({ ...prev, [project.id]: fullCode.substring(0, currentLength) }));
+      }
+    }, 18);
+
+    timersRef.current[project.id] = { interval };
+  };
+
   useEffect(() => {
     let timeouts = [];
     const observer = new IntersectionObserver(
@@ -387,36 +417,6 @@ export default function Projects() {
       });
     };
   }, []);
-
-  const triggerCompilation = (project) => {
-    if (timersRef.current[project.id]) {
-      clearInterval(timersRef.current[project.id].interval);
-      clearTimeout(timersRef.current[project.id].timeout);
-    }
-
-    const fullCode = project.codeSnippet;
-    let currentLength = 0;
-    setCompiledProjects(prev => ({ ...prev, [project.id]: false }));
-    setCompilingState(prev =>   ({ ...prev, [project.id]: 'typing' }));
-
-    const interval = setInterval(() => {
-      currentLength += 4;
-      if (currentLength >= fullCode.length) {
-        clearInterval(interval);
-        setTypingText(prev =>     ({ ...prev, [project.id]: fullCode }));
-        setCompilingState(prev => ({ ...prev, [project.id]: 'compiling' }));
-        const timeout = setTimeout(() => {
-          setCompilingState(prev => ({ ...prev, [project.id]: 'done' }));
-          setCompiledProjects(prev => ({ ...prev, [project.id]: true }));
-        }, 1200);
-        timersRef.current[project.id] = { ...timersRef.current[project.id], timeout };
-      } else {
-        setTypingText(prev => ({ ...prev, [project.id]: fullCode.substring(0, currentLength) }));
-      }
-    }, 18);
-
-    timersRef.current[project.id] = { interval };
-  };
 
   const activeProject = PROJECTS_DATA.find(p => p.id === activeGallery);
 

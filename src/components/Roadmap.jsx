@@ -1,4 +1,3 @@
-import React from 'react';
 import { GitCommit, GitBranch, GitPullRequest, Milestone } from 'lucide-react';
 
 const TIMELINE_DATA = [
@@ -37,7 +36,7 @@ const TIMELINE_DATA = [
 export default function Roadmap() {
   return (
     <section id="roadmap">
-      <div style={{ marginBottom: '50px' }}>
+      <div style={{ marginBottom: '50px' }} className="animate-in">
         <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--primary-color)', letterSpacing: '2px', textTransform: 'uppercase' }}>
           &lt; plan /&gt;
         </h2>
@@ -46,7 +45,7 @@ export default function Roadmap() {
         </h3>
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', position: 'relative' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', position: 'relative' }} className="animate-in delay-1">
         {/* Decorative background git line */}
         <div style={{
           position: 'absolute',

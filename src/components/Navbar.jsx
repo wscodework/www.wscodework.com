@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Terminal, Menu, X } from 'lucide-react';
 
 export default function Navbar() {
@@ -14,6 +14,7 @@ export default function Navbar() {
     { label: '// services', id: 'services' },
     { label: '// timeline', id: 'roadmap' },
     { label: '// contact',  id: 'contact' },
+    { label: '// feedback', id: 'feedback' },
   ];
 
   useEffect(() => {

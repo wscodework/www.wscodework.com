@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { AppWindow, Database, Cpu, Terminal, FileCode, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { AppWindow, Database, Cpu, FileCode, CheckCircle2 } from 'lucide-react';
 
 const SERVICES_DATA = [
   {
@@ -52,7 +52,7 @@ export default function Services() {
 
   return (
     <section id="services">
-      <div style={{ marginBottom: '40px' }}>
+      <div style={{ marginBottom: '40px' }} className="animate-in">
         <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--primary-color)', letterSpacing: '2px', textTransform: 'uppercase' }}>
           &lt; services /&gt;
         </h2>
@@ -62,7 +62,7 @@ export default function Services() {
       </div>
 
       {/* VS Code styled services viewer */}
-      <div className="glass vscode-container" style={{ border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', height: '420px', overflow: 'hidden' }}>
+      <div className="glass vscode-container animate-in delay-1" style={{ border: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', height: '420px', overflow: 'hidden' }}>
         {/* Editor tabs */}
         <div style={{
           display: 'flex',

@@ -1,4 +1,3 @@
-import React from 'react';
 import { 
   Cpu, Database, Layout, Terminal, Code2, Globe, Server, Layers, GitBranch, Shield 
 } from 'lucide-react';
@@ -22,7 +21,7 @@ export default function Skills() {
 
   return (
     <section id="skills">
-      <div style={{ marginBottom: '40px' }}>
+      <div style={{ marginBottom: '40px' }} className="animate-in">
         <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--primary-color)', letterSpacing: '2px', textTransform: 'uppercase' }}>
           &lt; stack /&gt;
         </h2>
@@ -32,7 +31,7 @@ export default function Skills() {
       </div>
 
       {/* Code Loop Visualizer */}
-      <div className="glass" style={{ padding: '16px 20px', marginBottom: '30px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: '#a0aec0', border: '1px solid var(--border-color)' }}>
+      <div className="glass animate-in delay-1" style={{ padding: '16px 20px', marginBottom: '30px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: '#a0aec0', border: '1px solid var(--border-color)' }}>
         <div style={{ color: 'var(--primary-color)', marginBottom: '8px' }}>
           <span style={{ color: '#ff79c6' }}>const</span> renderSkills = (stack) =&gt; &#123;
         </div>

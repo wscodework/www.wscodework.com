@@ -1,4 +1,3 @@
-import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -7,9 +6,14 @@ import Projects from './components/Projects';
 import Services from './components/Services';
 import Roadmap from './components/Roadmap';
 import ContactJarvis from './components/ContactJarvis';
+import FeedbackSection from './components/FeedbackSection';
 import Footer from './components/Footer';
+import NotificationPrompt from './components/NotificationPrompt';
+import useScrollReveal from './hooks/useScrollReveal';
 
 function App() {
+  useScrollReveal();
+
   return (
     <div className="app-container">
       {/* Background Matrix/Coder Grid Lines effect */}
@@ -23,7 +27,9 @@ function App() {
       <Services />
       <Roadmap />
       <ContactJarvis />
+      <FeedbackSection />
       <Footer />
+      <NotificationPrompt />
 
       <style>{`
         .app-container {

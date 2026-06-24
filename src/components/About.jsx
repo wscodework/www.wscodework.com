@@ -1,4 +1,3 @@
-import React from 'react';
 import { User, ShieldCheck, Zap, Award } from 'lucide-react';
 
 export default function About() {
@@ -11,7 +10,7 @@ export default function About() {
 
   return (
     <section id="about">
-      <div style={{ marginBottom: '40px' }}>
+      <div style={{ marginBottom: '40px' }} className="animate-in">
         <h2 style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--primary-color)', letterSpacing: '2px', textTransform: 'uppercase' }}>
           &lt; about_us /&gt;
         </h2>
@@ -22,7 +21,7 @@ export default function About() {
 
       <div className="grid-2">
         {/* Bio Text */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }} className="animate-in delay-1">
           <p style={{ fontSize: '1.05rem', color: 'var(--text-main)', lineHeight: '1.7' }}>
             Hello! We are a passionate team of full-stack engineers and designers dedicated to helping businesses and startups launch robust software solutions. We specialize in building scalable web architectures with high visual polish.
           </p>
@@ -52,7 +51,7 @@ export default function About() {
         </div>
 
         {/* Stats Panel */}
-        <div className="glass" style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '20px', border: '1px solid var(--border-color)', position: 'relative' }}>
+        <div className="glass animate-in delay-2" style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '20px', border: '1px solid var(--border-color)', position: 'relative' }}>
           <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
             $ cat system_diagnostics.log
           </div>
