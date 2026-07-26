@@ -7,9 +7,9 @@ export default function ContactJarvis() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [inputValue, setInputValue] = useState('');
   const [cliHistory, setCliHistory] = useState([
-    'J.A.R.V.I.S. Uplink Interface [v4.1.2]',
-    'Status: SECURE CONNECTED',
-    'Type "init" or press the button below to establish communication.'
+    'Contact Terminal [v2.0]',
+    'Status: Ready',
+    'Type "init" or press the button below to send us a message.'
   ]);
 
   const terminalBodyRef = useRef(null);
@@ -34,15 +34,15 @@ export default function ContactJarvis() {
     const file = e.target.files[0];
     if (!file) return;
     if (!/\.pdf|\.zip$/i.test(file.name)) {
-      setCliHistory(prev => [...prev, '>> ERROR: Core security restriction. Only .PDF and .ZIP matrices are permitted.']);
+      setCliHistory(prev => [...prev, '>> ERROR: Only PDF and ZIP files are allowed.']);
       return;
     }
     setSelectedFile(file);
     setCliHistory(prev => [
       ...prev,
-      `>> PAYLOAD DETECTED: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`,
-      '>> STAGING COMPLETED.',
-      '>> Execute command "send" or press the button below to transmit payload.'
+      `>> File detected: ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`,
+      '>> File ready to send.',
+      '>> Type "send" or press the button below to send your message.'
     ]);
     setStep(5);
   }, []);
@@ -52,10 +52,10 @@ export default function ContactJarvis() {
     setCliHistory(prev => [
       ...prev,
       isSkip ? 'guest@jarvis:~$ skip' : 'guest@jarvis:~$ send',
-      '>> ESTABLISHING SECURE PROTOCOL...',
-      '>> ENCRYPTING METADATA (AES-256)...',
-      selectedFile ? `>> CONVERTING UPLOAD STREAM: ${selectedFile.name}...` : '>> PACKAGING DATA STRIP...',
-      '>> ROUTING PACKETS THROUGH EDGE GATEWAYS...',
+      '>> Sending your message...',
+      '>> Securing connection...',
+      selectedFile ? `>> Attaching file: ${selectedFile.name}...` : '>> Preparing data...',
+      '>> Delivering...',
     ]);
 
     try {
@@ -85,19 +85,19 @@ export default function ContactJarvis() {
       if (response.ok || response.status === 0) {
         setCliHistory(prev => [
           ...prev,
-          '>> TRANSMISSION SUCCESSFUL.',
-          '>> J.A.R.V.I.S.: Thank you! Details and secure links successfully logged to database core.',
-          '>> Uplink terminated.'
+          '>> Message sent!',
+          '>> Thank you! We\'ll get back to you soon.',
+          '>> Connection closed.'
         ]);
       } else {
         throw new Error('Network failure response code');
       }
     } catch (error) {
-      setCliHistory(prev => [
-        ...prev,
-        '>> CRITICAL REJECTION: Uplink broken during packet injection.',
-        '>> SYSTEM LOG: ' + error.message
-      ]);
+        setCliHistory(prev => [
+          ...prev,
+          '>> Something went wrong. Please try again or email us directly.',
+          '>> Error: ' + error.message
+        ]);
     }
     setStep(7);
   }, [formData, selectedFile]);
@@ -114,52 +114,52 @@ export default function ContactJarvis() {
 
     if (step === 0) {
       if (cmd.toLowerCase() === 'init' || cmd.toLowerCase() === 'hello' || cmd.toLowerCase() === 'start') {
-        setCliHistory(prev => [...prev, '>> ACCESS GRANTED. INITIALIZING SECURE UPLINK...', '>> Enter your name:']);
+        setCliHistory(prev => [...prev, '>> Connection established. Let\'s talk!', '>> What\'s your name?']);
         setStep(1);
       } else {
         setCliHistory(prev => [...prev, `Command "${cmd}" not recognized. Try "init"`]);
       }
     } else if (step === 1) {
       setFormData(prev => ({ ...prev, name: cmd }));
-      setCliHistory(prev => [...prev, `>> Name recorded: ${cmd}`, '>> Enter your email address:']);
+      setCliHistory(prev => [...prev, `>> Nice to meet you, ${cmd}!`, '>> What\'s your email?']);
       setStep(2);
     } else if (step === 2) {
       if (!cmd.includes('@')) {
-        setCliHistory(prev => [...prev, '>> Invalid email. Retrying...', '>> Enter your email address:']);
+        setCliHistory(prev => [...prev, '>> That doesn\'t look like an email. Try again.', '>> What\'s your email?']);
       } else {
         setFormData(prev => ({ ...prev, email: cmd }));
-        setCliHistory(prev => [...prev, `>> Email recorded: ${cmd}`, '>> Enter your message:']);
+        setCliHistory(prev => [...prev, `>> Got it, ${cmd}!`, '>> Tell us about your project (or just say hi):']);
         setStep(3);
       }
     } else if (step === 3) {
       setFormData(prev => ({ ...prev, message: cmd }));
       setCliHistory(prev => [
         ...prev,
-        `>> Message recorded: "${cmd.substring(0, 30)}..."`,
-        '>> OPTIONAL: Attach technical payload (PDF/ZIP). Use the panel button or type "skip" to proceed.'
+        `>> Message: "${cmd.substring(0, 30)}..."`,
+        '>> Optional: Attach a file (PDF or ZIP). Use the button below or type "skip" to continue.'
       ]);
       setStep(4);
     } else if (step === 4) {
       if (cmd.toLowerCase() === 'skip') {
-        setCliHistory(prev => [...prev, 'guest@jarvis:~$ skip', '>> No payload attached. Ready for routing.', '>> Execute command "send" to transmit payload.']);
+        setCliHistory(prev => [...prev, 'guest@jarvis:~$ skip', '>> No file attached. Ready to send.', '>> Type "send" to send your message.']);
         setStep(5);
       } else if (cmd.toLowerCase() === 'send') {
         executeTransmission();
       } else {
-        setCliHistory(prev => [...prev, '>> Awaiting action. Upload file via interface, type "skip", or type "send" to confirm transmission.']);
+        setCliHistory(prev => [...prev, '>> Ready to send. Upload a file, type "skip", or type "send" to send your message.']);
       }
     } else if (step === 5) {
       if (cmd.toLowerCase() === 'send') {
         executeTransmission();
       } else {
-        setCliHistory(prev => [...prev, '>> Awaiting transmission approval. Type "send" to confirm.']);
+        setCliHistory(prev => [...prev, '>> Ready to send. Type "send" to confirm.']);
       }
     }
   }, [inputValue, step, executeTransmission]);
 
   const initButtonTrigger = useCallback(() => {
     if (step === 0) {
-      setCliHistory(prev => [...prev, 'guest@jarvis:~$ init', '>> ACCESS GRANTED. INITIALIZING SECURE UPLINK...', '>> Enter your name:']);
+      setCliHistory(prev => [...prev, 'guest@jarvis:~$ init', '>> Connection established. Let\'s talk!', '>> What\'s your name?']);
       setStep(1);
     }
   }, [step]);
@@ -169,9 +169,9 @@ export default function ContactJarvis() {
     setFormData({ name: '', email: '', message: '' });
     setSelectedFile(null);
     setCliHistory([
-      'J.A.R.V.I.S. Uplink Interface [v4.1.2]',
-      'Status: SECURE CONNECTED',
-      'Type "init" or press the button below to establish communication.'
+      'Contact Terminal [v2.0]',
+      'Status: Ready',
+      'Type "init" or press the button below to send us a message.'
     ]);
   }, []);
 
@@ -201,7 +201,7 @@ export default function ContactJarvis() {
           &lt; interface /&gt;
         </h2>
         <h3 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '800', marginTop: '10px' }}>
-          Uplink <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Console</span>
+          Get In <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Touch</span>
         </h3>
       </header>
 
@@ -215,12 +215,12 @@ export default function ContactJarvis() {
             <Cpu size={20} style={{ color: 'var(--bg-dark)' }} />
           </div>
           <div className="radar-label top-left">
-            <span style={{ color: 'var(--primary-color)' }}><Lock size={10} style={{ marginRight: '4px' }} /> ENCRYPT: ACTIVE</span>
-            <span>PING: 14ms</span>
+            <span style={{ color: 'var(--primary-color)' }}><Lock size={10} style={{ marginRight: '4px' }} /> SECURE: YES</span>
+            <span>RESPONSE: Fast</span>
           </div>
           <div className="radar-label bottom-right">
-            <span style={{ color: 'var(--secondary-color)' }}><Globe size={10} style={{ marginRight: '4px' }} /> NODE: SG-EDGE-09</span>
-            <span>SYS_LOAD: 2.14%</span>
+            <span style={{ color: 'var(--secondary-color)' }}><Globe size={10} style={{ marginRight: '4px' }} /> STATUS: Online</span>
+            <span>READY: Yes</span>
           </div>
         </div>
 
@@ -229,7 +229,7 @@ export default function ContactJarvis() {
           <div className="terminal-header">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Terminal size={14} style={{ color: 'var(--primary-color)' }} />
-              <span style={{ color: 'var(--text-main)' }}>secure_uplink_session.sh</span>
+              <span style={{ color: 'var(--text-main)' }}>contact_form.sh</span>
             </div>
           </div>
 
@@ -240,7 +240,7 @@ export default function ContactJarvis() {
           <div className="terminal-footer">
             {step === 0 ? (
               <button onClick={initButtonTrigger} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', gap: '8px' }}>
-                &lt; Initialize Jarvis Uplink /&gt;
+                &lt; Send Us a Message /&gt;
               </button>
             ) : step === 4 ? (
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -249,7 +249,7 @@ export default function ContactJarvis() {
                   className="btn"
                   style={{ flex: 1, justifyContent: 'center', gap: '8px', display: 'flex', alignItems: 'center', border: '1px solid var(--primary-color)', padding: '8px', color: '#fff', cursor: 'pointer', background: 'transparent' }}
                 >
-                  <Upload size={14} /> STAGE FILE (PDF/ZIP)
+                  <Upload size={14} /> ATTACH FILE (PDF/ZIP)
                 </button>
                 <button
                   onClick={() => executeTransmission(true)}
@@ -261,15 +261,15 @@ export default function ContactJarvis() {
               </div>
             ) : step === 5 ? (
               <button onClick={executeTransmission} className="btn btn-primary" style={{ width: '100%', justifyContent: 'center', gap: '8px', background: 'var(--primary-color)', color: '#000', padding: '10px', fontWeight: 'bold', cursor: 'pointer' }}>
-                <Send size={14} /> TRANSMIT PAYLOAD NOW
+                <Send size={14} /> SEND MESSAGE
               </button>
             ) : step === 6 ? (
               <div style={{ color: 'var(--primary-color)', fontFamily: 'var(--font-mono)', fontSize: '0.8rem', textAlign: 'center' }}>
-                TRANSMITTING BYTES DETECTED...
+                TRANSMITTING...
               </div>
             ) : (
               <button onClick={handleReset} className="btn" style={{ width: '100%', justifyContent: 'center', padding: '8px', background: 'rgba(255,255,255,0.05)', color: '#777', border: 'none', cursor: 'pointer' }}>
-                // clear_session.sh (Reset)
+                // start over (Reset)
               </button>
             )}
 
@@ -295,6 +295,23 @@ export default function ContactJarvis() {
       </div>
 
       <style>{`
+        .hud-panel {
+          opacity: 0;
+          transform: scale(0.85);
+          animation: radarEntrance 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.2s forwards;
+        }
+        @keyframes radarEntrance {
+          to { opacity: 1; transform: scale(1); }
+        }
+        .radar-label {
+          opacity: 0;
+          animation: labelFadeIn 0.6s ease forwards;
+        }
+        .radar-label.top-left { animation-delay: 0.8s; }
+        .radar-label.bottom-right { animation-delay: 1s; }
+        @keyframes labelFadeIn {
+          to { opacity: 0.5; }
+        }
         .outer-ring { animation: spin 30s linear infinite; top: 30px; }
         .mid-ring { animation: spinReverse 20s linear infinite; top: 60px; }
         .inner-ring { animation: spin 10s linear infinite; top: 95px; }
@@ -308,12 +325,22 @@ export default function ContactJarvis() {
           display: flex; align-items: center; justify-content: center;
           animation: pulse 2s infinite; will-change: transform, opacity;
         }
-        .radar-label { position: absolute; display: flex; flex-direction: column; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); opacity: 0.5; }
+        .radar-label { position: absolute; display: flex; flex-direction: column; gap: 4px; font-size: 0.65rem; font-family: var(--font-mono); }
         .radar-label.top-left { top: 10px; left: 10px; }
         .radar-label.bottom-right { bottom: 10px; right: 10px; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
         @keyframes pulse { 0% { transform: scale(0.95); opacity: 0.8; } 50% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.8; } }
+        .terminal-footer .btn,
+        .terminal-footer button {
+          transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .terminal-input {
+          transition: border-color 0.3s ease;
+        }
+        .terminal-input:focus {
+          border-bottom: 1px solid var(--primary-color);
+        }
       `}</style>
     </section>
   );

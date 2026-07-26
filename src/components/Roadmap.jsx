@@ -4,30 +4,30 @@ const TIMELINE_DATA = [
   {
     phase: "PAST",
     branch: "archive/v1-legacy",
-    title: "The Genesis & Core Systems",
+    title: "Getting Started",
     date: "2023 - 2025",
-    description: "Designed core library integrations, database migrations, and early client custom dashboard builds. Hardened backend microservice architectures.",
-    commits: ["init repository", "refactor backend pipeline", "v1.4.0 release tag"],
+    description: "Built our foundation: learned what works, delivered early client projects, and refined our approach to building reliable software.",
+    commits: ["started the journey", "improved our process", "first major milestone"],
     color: "var(--text-muted)",
     glow: "rgba(100, 116, 139, 0.2)"
   },
   {
     phase: "PRESENT",
     branch: "main",
-    title: "High-Performance Fullstack Systems",
+    title: "What We're Doing Now",
     date: "2025 - CURRENT",
-    description: "Focusing on low-latency dashboard products, WebGL animations, and automated testing integrations. Building state-of-the-art interactive user experiences.",
-    commits: ["feat: next-gen visualizer", "perf: optimization bundle", "deploy production success"],
+    description: "Building fast, polished web apps with smooth interactions. Focusing on quality, speed, and making sure everything just works.",
+    commits: ["new interactive tools", "faster performance", "successful launches"],
     color: "var(--primary-color)",
     glow: "rgba(0, 255, 157, 0.3)"
   },
   {
     phase: "FUTURE",
     branch: "feature/next-gen-ai",
-    title: "AI Integrations & Edge Orchestration",
+    title: "What's Next",
     date: "2026 ROADMAP",
-    description: "Expanding capabilities into serverless edge gateways, customized local model orchestration, and automated agent integration protocols.",
-    commits: ["docs: roadmap draft", "feat: webgpu inference engine", "v3.0.0-beta release"],
+    description: "Exploring smarter tools and automation to help businesses work even more efficiently. More details coming soon.",
+    commits: ["planning ahead", "testing new tools", "next big version"],
     color: "var(--secondary-color)",
     glow: "rgba(0, 240, 255, 0.3)"
   }
@@ -41,7 +41,7 @@ export default function Roadmap() {
           &lt; plan /&gt;
         </h2>
         <h3 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '800', marginTop: '10px' }}>
-          Development <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Roadmap</span>
+          Our <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Journey</span>
         </h3>
       </div>
 
@@ -64,7 +64,7 @@ export default function Roadmap() {
             className="roadmap-row"
           >
             {/* Git node icon */}
-            <div style={{
+            <div className="roadmap-node" style={{
               width: '68px',
               height: '68px',
               borderRadius: '50%',
@@ -74,7 +74,8 @@ export default function Roadmap() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              flexShrink: 0
+              flexShrink: 0,
+              animationDelay: `${index * 0.15}s`
             }}>
               {index === 0 && <GitCommit size={24} style={{ color: item.color }} />}
               {index === 1 && <GitBranch size={24} style={{ color: item.color }} />}
@@ -82,7 +83,7 @@ export default function Roadmap() {
             </div>
 
             {/* Content card */}
-            <div className="glass" style={{ padding: '24px', flex: 1, display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '24px', border: `1px solid ${index === 1 ? 'var(--border-color)' : 'rgba(255,255,255,0.05)'}` }} className="roadmap-card">
+            <div className={`glass roadmap-card animate-in delay-${index + 1}`} style={{ padding: '24px', flex: 1, display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '24px', border: `1px solid ${index === 1 ? 'var(--border-color)' : 'rgba(255,255,255,0.05)'}` }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                   <span style={{
@@ -119,7 +120,7 @@ export default function Roadmap() {
                   <Milestone size={12} /> COMMIT_HISTORY
                 </div>
                 {item.commits.map((commit, cIdx) => (
-                  <div key={cIdx} style={{ display: 'flex', gap: '8px' }}>
+                  <div key={cIdx} className="commit-item" style={{ display: 'flex', gap: '8px' }}>
                     <span style={{ color: item.color }}>*</span>
                     <span style={{ color: 'var(--text-main)' }}>{commit}</span>
                   </div>
@@ -131,6 +132,43 @@ export default function Roadmap() {
       </div>
 
       <style>{`
+        .git-line {
+          transform-origin: top;
+          animation: drawLine 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+          animation-delay: 0.3s;
+        }
+        @keyframes drawLine {
+          from { transform: scaleY(0); }
+          to { transform: scaleY(1); }
+        }
+        .roadmap-node {
+          transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .roadmap-node.visible {
+          animation: nodePopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        @keyframes nodePopIn {
+          from { transform: scale(0); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
+        .roadmap-card {
+          transition: box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .roadmap-card:hover {
+          box-shadow: 0 0 24px rgba(0, 240, 255, 0.08);
+          border-color: var(--border-hover) !important;
+        }
+        .commit-item {
+          opacity: 0;
+          transform: translateX(-6px);
+          animation: commitFadeIn 0.35s ease forwards;
+        }
+        .commit-item:nth-child(2) { animation-delay: 0.1s; }
+        .commit-item:nth-child(3) { animation-delay: 0.2s; }
+        .commit-item:nth-child(4) { animation-delay: 0.3s; }
+        @keyframes commitFadeIn {
+          to { opacity: 1; transform: translateX(0); }
+        }
         @media (max-width: 900px) {
           .roadmap-card {
             grid-template-columns: 1fr !important;

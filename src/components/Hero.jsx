@@ -20,7 +20,7 @@ const DEFAULT_CSS = `:root {
 export default function Hero() {
   const [code, setCode] = useState(DEFAULT_CSS);
   const [terminalLogs, setTerminalLogs] = useState([
-    'System ready. Edit variables above and click [COMPILE & RUN] to modify site aesthetics.',
+    'System ready. Edit variables above and click [COMPILE & RUN] to change the site colors.',
   ]);
   const [isCompiling, setIsCompiling] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
@@ -88,7 +88,7 @@ export default function Hero() {
     });
     setTerminalLogs([
       '>> System rolled back to baseline config.',
-      'System ready. Edit variables above and click [COMPILE & RUN] to modify site aesthetics.'
+      'System ready. Edit variables above and click [COMPILE & RUN] to change the site colors.'
     ]);
   };
 
@@ -112,23 +112,23 @@ export default function Hero() {
             color: 'var(--primary-color)'
           }}>
             <Sparkles size={14} />
-            <span>AVAILABLE FOR AGENCY CONTRACTS</span>
+            <span>AVAILABLE FOR NEW PROJECTS</span>
           </div>
 
           <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', fontWeight: '800', lineHeight: '1.1', fontFamily: 'var(--font-sans)' }}>
-            Design <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Compilable</span> Interfaces.
+            We Build Software <span className="glow-text" style={{ color: 'var(--primary-color)' }}>That Works</span> For You.
           </h1>
 
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '500px' }}>
-            We are a premier software engineering agency crafting high-fidelity, high-performance web products. Try modifying the theme styles on the right to compile your own live system.
+            We build custom software, update existing apps, and help businesses solve tech challenges — all in plain language. Try customizing the theme colors on the right!
           </p>
 
           <div style={{ display: 'flex', gap: '16px', marginTop: '10px', flexWrap: 'wrap' }}>
             <button className="btn btn-primary" onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}>
-              &lt; Hire Us /&gt;
+              &lt; Let's Talk /&gt;
             </button>
             <button className="btn" onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })}>
-              // view_projects.log
+              // see our work
             </button>
             <a
               href="https://mail.google.com/mail/?view=cm&fs=1&to=wscodework%40gmail.com&su=Project%20Inquiry%20via%20WSCodeWork"
@@ -136,7 +136,7 @@ export default function Hero() {
               style={{ display: 'flex', alignItems: 'center', gap: '6px', textDecoration: 'none' }}
               onClick={handleEmailClick}
             >
-              <Mail size={16} /> {emailCopied ? '// copied!' : '// email_us'}
+              <Mail size={16} /> {emailCopied ? '// copied!' : '// email us'}
               <span
                 onClick={handleEmailCopy}
                 title="Copy email to clipboard"
@@ -258,26 +258,36 @@ export default function Hero() {
           </div>
           <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
             <ShieldAlert size={12} />
-            <span>A refresh will restore system baseline colors.</span>
+            <span>Refresh the page to reset colors.</span>
           </div>
         </div>
       </div>
 
       <style>{`
+        .compiler-btn {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+        }
         .compiler-btn:hover {
           background-color: var(--primary-color) !important;
           color: var(--bg-dark) !important;
           box-shadow: var(--glow-shadow) !important;
+          transform: translateY(-1px);
+        }
+        .email-cta {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
         }
         .email-cta:hover {
           border-color: var(--secondary-color) !important;
           color: var(--secondary-color) !important;
-          box-shadow: 0 0 12px rgba(0, 240, 255, 0.15) !important;
+          box-shadow: 0 0 16px rgba(0, 240, 255, 0.15) !important;
+        }
+        .whatsapp-cta {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
         }
         .whatsapp-cta:hover {
           border-color: #25d366 !important;
           color: #25d366 !important;
-          box-shadow: 0 0 12px rgba(37, 211, 102, 0.25) !important;
+          box-shadow: 0 0 16px rgba(37, 211, 102, 0.25) !important;
         }
       `}</style>
     </section>

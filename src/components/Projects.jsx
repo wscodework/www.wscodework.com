@@ -26,7 +26,7 @@ const PROJECTS_DATA = [
     title: 'IMS',
     subtitle: 'Inventory Management System',
     tech: ['React', 'Node.js', 'Supabase', 'JWT', 'Chart.js'],
-    description: 'A full-stack inventory management platform with real-time stock tracking, role-based access control, analytics dashboards, and automated low-stock alerts.',
+    description: 'A complete inventory tracking system with real-time stock updates, user permissions, charts, and automatic alerts when supplies run low.',
     codeSnippet: `// IMS – Real-time Stock Controller
 const StockController = () => {
   const [items] = useInventory();
@@ -46,7 +46,7 @@ const StockController = () => {
     title: 'EcoGreen',
     subtitle: 'Sustainability Web Platform',
     tech: ['Next.js', 'TailwindCSS', 'Strapi CMS', 'PostgreSQL'],
-    description: 'A modern eco-focused company website with a CMS-driven blog, project showcase, donation integration, and interactive carbon-footprint calculator.',
+    description: 'A modern website for an eco-focused company, featuring a blog, project showcase, donation page, and a tool to calculate your carbon footprint.',
     codeSnippet: `// EcoGreen – Carbon Calculator
 const CarbonCalc = ({ userData }) => {
   const footprint = calcFootprint(userData);
@@ -65,7 +65,7 @@ const CarbonCalc = ({ userData }) => {
     title: 'CV Analyzer',
     subtitle: 'AI-Powered Resume Parser',
     tech: ['Python', 'FastAPI', 'React', 'OpenAI', 'PostgreSQL'],
-    description: 'An intelligent CV parsing and scoring tool that extracts skills, experience, and education from uploaded resumes and ranks candidates against job descriptions.',
+    description: 'A tool that reads uploaded resumes, extracts key information, and scores candidates based on how well they match a job description.',
     codeSnippet: `// CV Analyzer – Resume Scorer
 const ResumeScorer = ({ file }) => {
   const parsed = useParser(file);
@@ -428,8 +428,8 @@ export default function Projects() {
           &lt; portfolio /&gt;
         </h2>
         <h3 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '800', marginTop: '10px' }}>
-          Featured{' '}
-          <span className="glow-text-cyan" style={{ color: 'var(--secondary-color)' }}>Projects</span>
+          Our{' '}
+          <span className="glow-text-cyan" style={{ color: 'var(--secondary-color)' }}>Work</span>
         </h3>
       </div>
 
@@ -568,28 +568,35 @@ export default function Projects() {
       )}
 
       <style>{`
-        .project-card:hover {
-          transform: translateY(-8px);
-          border-color: rgba(0,240,255,0.3) !important;
-          box-shadow: 0 16px 48px -12px rgba(0,240,255,0.18);
+        .project-card {
+          transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          will-change: transform;
         }
-        .project-card:hover .card-thumb { transform: scale(1.06); }
+        .project-card:hover {
+          transform: translateY(-6px) scale(1.01);
+          border-color: rgba(0,240,255,0.3) !important;
+          box-shadow: 0 20px 50px -12px rgba(0,240,255,0.15);
+        }
+        .project-card:hover .card-thumb { transform: scale(1.04); }
         .gallery-btn:hover {
           background: rgba(0,255,157,0.16) !important;
-          box-shadow: 0 0 20px rgba(0,255,157,0.2);
+          box-shadow: 0 0 24px rgba(0,255,157,0.2);
           color: #fff !important;
+        }
+        .gallery-img-card {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         .gallery-img-card:hover {
           border-color: rgba(0,240,255,0.25) !important;
-          transform: translateY(-4px);
-          box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          transform: translateY(-4px) scale(1.02);
+          box-shadow: 0 12px 35px rgba(0,0,0,0.3);
         }
-        .gallery-img-card:hover img { transform: scale(1.08); }
+        .gallery-img-card:hover img { transform: scale(1.06); }
         .re-trigger-btn:hover { color: var(--primary-color) !important; }
         .cursor-blink { animation: blink 1s step-end infinite; }
         @keyframes blink { 50% { opacity: 0; } }
         @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(10px); }
+          from { opacity: 0; transform: translateY(8px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         @keyframes fadeInLightbox {
@@ -597,16 +604,16 @@ export default function Projects() {
           to   { opacity: 1; }
         }
         @keyframes zoomInLightbox {
-          from { transform: scale(0.95); opacity: 0; }
+          from { transform: scale(0.96); opacity: 0; }
           to   { transform: scale(1); opacity: 1; }
         }
         @keyframes slideFadeInImg {
-          from { opacity: 0; transform: translateY(12px); }
+          from { opacity: 0; transform: translateY(8px); }
           to   { opacity: 1; transform: translateY(0); }
         }
         .progress-bar-fill {
           width: 0;
-          animation: progressRun 1s ease-in-out forwards;
+          animation: progressRun 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
         }
         @keyframes progressRun {
           from { width: 0%; }

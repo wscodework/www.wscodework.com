@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect, useCallback, useMemo, memo } from 'react';
 import { Star, LogOut, Send, MessageSquare, Shield } from 'lucide-react';
 import useFeedbackAuth from '../hooks/useFeedbackAuth';
-import useFeedbackSubmit, { useStoredFeedbacks } from '../hooks/useFeedbackSubmit';
+import useFeedbackSubmit from '../hooks/useFeedbackSubmit';
+import { getApprovedFeedbacks } from '../lib/feedbackService';
 import TerminalLoader from './TerminalLoader';
 import ContributionGraph from './ContributionGraph';
 
@@ -35,7 +36,8 @@ const StarRating = memo(function StarRating({ rating, hoverRating, onRate, onHov
             fill={star <= (hoverRating || rating) ? 'var(--primary-color)' : 'transparent'}
             style={{
               color: star <= (hoverRating || rating) ? 'var(--primary-color)' : 'var(--text-muted)',
-              transition: 'all 0.2s'
+              transition: 'all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+              transform: star <= (hoverRating || rating) ? 'scale(1.15)' : 'scale(1)',
             }}
           />
         </button>
@@ -44,9 +46,14 @@ const StarRating = memo(function StarRating({ rating, hoverRating, onRate, onHov
   );
 });
 
-const TestimonialCard = memo(function TestimonialCard({ fb }) {
+const TestimonialCard = memo(function TestimonialCard({ fb, index }) {
   return (
-    <article className="testimonial-card">
+    <article
+      className="testimonial-card"
+      style={{
+        animationDelay: `${Math.min(index * 0.08, 0.4)}s`,
+      }}
+    >
       <div className="testimonial-card-header">
         <div style={{ display: 'flex', gap: '2px' }}>
           {[1, 2, 3, 4, 5].map((s) => (
@@ -70,20 +77,25 @@ const TestimonialCard = memo(function TestimonialCard({ fb }) {
 export default function FeedbackSection() {
   const { isAuthenticated, userEmail, isLoading: authLoading, login, logout } = useFeedbackAuth();
   const { isSubmitting, submitStatus, submitFeedback } = useFeedbackSubmit(userEmail);
-  const { list: storedFeedbacks, refresh: refreshStoredFeedbacks } = useStoredFeedbacks();
+  const [approvedFeedbacks, setApprovedFeedbacks] = useState([]);
   const [emailInput, setEmailInput] = useState('');
   const [rating, setRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
   const [comment, setComment] = useState('');
   const [cliHistory, setCliHistory] = useState([
     'Feedback Terminal v1.0.0',
-    'Status: AWAITING AUTHENTICATION',
-    'Enter your email to authenticate and submit feedback.'
+    'Status: Waiting for you',
+    'Enter your email to get started.'
   ]);
 
   const terminalBodyRef = useRef(null);
   const commentInputRef = useRef(null);
   const scrollTimerRef = useRef(null);
+
+  useEffect(() => {
+    const unsub = getApprovedFeedbacks(setApprovedFeedbacks);
+    return () => unsub();
+  }, []);
 
   const scrollTerminal = useCallback(() => {
     if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
@@ -113,7 +125,7 @@ export default function FeedbackSection() {
   const handleAuth = useCallback(async (e) => {
     e.preventDefault();
     if (!emailInput.trim() || !emailInput.includes('@')) {
-      setCliHistory(prev => [...prev, '>> Invalid email format. Try again.']);
+      setCliHistory(prev => [...prev, '>> That doesn\'t look right. Try again.']);
       return;
     }
 
@@ -128,8 +140,8 @@ export default function FeedbackSection() {
     if (result.success) {
       setCliHistory(prev => [
         ...prev,
-        '>> ACCESS GRANTED. Session initialized.',
-        `>> Welcome, ${emailInput}`,
+        '>> Welcome! You\'re all set.',
+        `>> Hi, ${emailInput}!`,
         '>> Rate our website (1-5 stars) and leave your feedback below.'
       ]);
     } else {
@@ -159,14 +171,13 @@ export default function FeedbackSection() {
     if (result.success) {
       setCliHistory(prev => [
         ...prev,
-        '>> FEEDBACK SUBMITTED SUCCESSFULLY.',
+        '>> Feedback submitted!',
         '>> Thank you for your input!',
-        '>> Your feedback is now visible below.',
-        '>> Session remains active for further feedback.'
+        '>> Your feedback is pending admin approval.',
+        '>> Stay as long as you like.'
       ]);
       setRating(0);
       setComment('');
-      refreshStoredFeedbacks();
     } else {
       setCliHistory(prev => [
         ...prev,
@@ -174,7 +185,7 @@ export default function FeedbackSection() {
         '>> Please try again.'
       ]);
     }
-  }, [rating, comment, submitFeedback, refreshStoredFeedbacks]);
+  }, [rating, comment, submitFeedback]);
 
   const handleLogout = useCallback(() => {
     logout();
@@ -184,8 +195,8 @@ export default function FeedbackSection() {
     setCliHistory(prev => [
       ...prev,
       'guest@feedback:~$ logout',
-      '>> Session terminated.',
-      '>> Status: AWAITING AUTHENTICATION'
+      '>> See you next time!',
+      '>> Status: Waiting for you'
     ]);
   }, [logout]);
 
@@ -199,7 +210,7 @@ export default function FeedbackSection() {
     </div>
   )), [cliHistory]);
 
-  const feedbackCount = storedFeedbacks.length;
+  const feedbackCount = approvedFeedbacks.length;
 
   const isSubmitDisabled = isSubmitting || rating === 0;
 
@@ -210,7 +221,7 @@ export default function FeedbackSection() {
           &lt; feedback /&gt;
         </h2>
         <h3 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '800', marginTop: '10px' }}>
-          Share Your <span className="glow-text-cyan" style={{ color: 'var(--secondary-color)' }}>Feedback</span>
+          We'd Love Your <span className="glow-text-cyan" style={{ color: 'var(--secondary-color)' }}>Feedback</span>
         </h3>
       </header>
 
@@ -249,7 +260,7 @@ export default function FeedbackSection() {
                   type="email"
                   value={emailInput}
                   onChange={handleEmailChange}
-                  placeholder="Enter your email to authenticate..."
+                  placeholder="Enter your email to get started..."
                   autoFocus
                   className="terminal-input"
                 />
@@ -264,7 +275,7 @@ export default function FeedbackSection() {
                   type="text"
                   value={comment}
                   onChange={handleCommentChange}
-                  placeholder="Type your feedback..."
+                  placeholder="Share your thoughts about our website..."
                   ref={commentInputRef}
                   className="terminal-input"
                 />
@@ -278,7 +289,7 @@ export default function FeedbackSection() {
 
         <article className="glass animate-in delay-2 feedback-form-panel">
           {isAuthenticated ? (
-            <>
+            <div style={{ animation: 'fadeInUp 0.4s ease both' }}>
               <div>
                 <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '8px' }}>
                   // RATING
@@ -292,11 +303,11 @@ export default function FeedbackSection() {
                 />
                 {rating > 0 && (
                   <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--primary-color)', marginTop: '6px' }}>
-                    {rating === 1 && '// Poor experience'}
-                    {rating === 2 && '// Below expectations'}
-                    {rating === 3 && '// Average experience'}
-                    {rating === 4 && '// Great experience'}
-                    {rating === 5 && '// Outstanding!'}
+                    {rating === 1 && '// Not great'}
+                    {rating === 2 && '// Could be better'}
+                    {rating === 3 && '// It\'s okay'}
+                    {rating === 4 && '// Love it'}
+                    {rating === 5 && '// Amazing!'}
                   </div>
                 )}
               </div>
@@ -325,20 +336,20 @@ export default function FeedbackSection() {
               </button>
 
               {submitStatus === 'success' && (
-                <div className="feedback-status success">&gt;&gt; Feedback submitted successfully!</div>
+                <div className="feedback-status success">&gt;&gt; Feedback submitted! Awaiting admin approval.</div>
               )}
               {submitStatus === 'error' && (
                 <div className="feedback-status error">&gt;&gt; Submission failed. Please try again.</div>
               )}
-            </>
+            </div>
           ) : (
-            <div className="feedback-auth-placeholder">
+            <div className="feedback-auth-placeholder" style={{ animation: 'scaleIn 0.4s ease both' }}>
               <Shield size={48} style={{ color: 'var(--primary-color)', marginBottom: '16px', opacity: 0.5 }} />
               <h4 style={{ fontSize: '1.1rem', marginBottom: '8px', fontFamily: 'var(--font-mono)' }}>
-                Authentication Required
+                First, Tell Us Who You Are
               </h4>
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', maxWidth: '300px', margin: '0 auto' }}>
-                Enter your email in the terminal to authenticate and submit feedback for our website.
+                Enter your email in the terminal so we know who's sharing feedback.
               </p>
             </div>
           )}
@@ -348,21 +359,16 @@ export default function FeedbackSection() {
       <article className="glass animate-in delay-3 feedback-testimonials-panel">
         <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '16px' }}>
           $ cat testimonials.log
-          {feedbackCount > 0 && (
-            <span style={{ color: 'var(--primary-color)', marginLeft: '8px' }}>
-              // {feedbackCount} submitted
-            </span>
-          )}
         </div>
         {feedbackCount === 0 ? (
           <div className="feedback-empty">
-            <p style={{ marginBottom: '8px' }}>No feedback yet.</p>
+            <p style={{ marginBottom: '8px' }}>No approved feedback yet.</p>
             <p style={{ fontSize: '0.75rem', opacity: 0.6 }}>Authenticate and submit to be the first!</p>
           </div>
         ) : (
           <div className="feedback-grid">
-            {storedFeedbacks.map((fb) => (
-              <TestimonialCard key={fb.id} fb={fb} />
+            {approvedFeedbacks.map((fb, idx) => (
+              <TestimonialCard key={fb.id} fb={fb} index={idx} />
             ))}
           </div>
         )}

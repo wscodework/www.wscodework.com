@@ -3,46 +3,46 @@ import { AppWindow, Database, Cpu, FileCode, CheckCircle2 } from 'lucide-react';
 
 const SERVICES_DATA = [
   {
-    tabName: "frontend_dev.tsx",
+    tabName: "custom_software.jsx",
     icon: <AppWindow size={16} style={{ color: '#00f0ff' }} />,
-    title: "Frontend Development",
-    header: "import { Component, Responsive } from 'modern-web';",
+    title: "Custom Software Development",
+    header: "// Software built around your business",
     details: [
-      "High fidelity user interface design implementation.",
-      "Pixel-perfect responsive layout engineering.",
-      "State-management using Redux, Context API, or Zustand.",
-      "Optimized DOM rendering and asset loading schedules."
+      "Web apps, dashboards, and tools designed specifically for your business needs.",
+      "From idea to launch — we handle design, development, and testing.",
+      "Built to work on phones, tablets, and computers.",
+      "Clean, reliable code that's easy to update later."
     ],
-    techStack: "React, Vue, TypeScript, Next.js, WebGL",
-    deliverable: "dist/bundle.js"
+    techStack: "React, Node.js, Next.js, PostgreSQL, MongoDB",
+    deliverable: "Your custom application"
   },
   {
-    tabName: "backend_api.go",
+    tabName: "maintenance.go",
     icon: <Database size={16} style={{ color: '#00ff9d' }} />,
-    title: "Backend API Engineering",
-    header: "package services // high-throughput microservices",
+    title: "Software Updates & Maintenance",
+    header: "// Keeping your software running smoothly",
     details: [
-      "RESTful, GraphQL, and gRPC endpoint construction.",
-      "Scalable database clustering, indexing, and query tuning.",
-      "Session handling, OAuth2, and security token policies.",
-      "Distributed task queues and background worker systems."
+      "Fix bugs, improve speed, and update features in your existing apps.",
+      "Upgrade old systems to work with modern tools and security standards.",
+      "Regular check-ups to prevent problems before they happen.",
+      "Add new features as your business grows."
     ],
-    techStack: "Node.js, Go, PostgreSQL, Redis, GraphQL",
-    deliverable: "build/server"
+    techStack: "Bug fixes, upgrades, performance tuning, security updates",
+    deliverable: "Updated & improved app"
   },
   {
-    tabName: "devops_infra.yaml",
+    tabName: "consulting.yaml",
     icon: <Cpu size={16} style={{ color: '#ffbd2e' }} />,
-    title: "DevOps & Cloud Architecture",
-    header: "version: '3.8' # robust cluster virtualization",
+    title: "Tech Consulting & Support",
+    header: "// Clear answers to tech questions",
     details: [
-      "CI/CD workflow orchestration using GitHub Actions.",
-      "Docker containerization and Kubernetes cluster management.",
-      "Cloud architecture configurations on AWS, GCP, and Vercel.",
-      "Server monitoring, security hardening, and telemetry setup."
+      "Not sure what technology to use? We'll guide you in plain language.",
+      "Review your current systems and suggest practical improvements.",
+      "Help your team make better tech decisions.",
+      "Ongoing support when you need a trusted tech advisor."
     ],
-    techStack: "AWS, Docker, K8s, GitHub Actions, Linux",
-    deliverable: ".github/workflows/deploy.yml"
+    techStack: "Strategy, audits, guidance, training",
+    deliverable: "A clear action plan"
   }
 ];
 
@@ -57,7 +57,7 @@ export default function Services() {
           &lt; services /&gt;
         </h2>
         <h3 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '800', marginTop: '10px' }}>
-          Solutions &amp; <span className="glow-text-cyan" style={{ color: 'var(--secondary-color)' }}>Architectures</span>
+          How We Can <span className="glow-text-cyan" style={{ color: 'var(--secondary-color)' }}>Help</span>
         </h3>
       </div>
 
@@ -130,7 +130,7 @@ export default function Services() {
           {/* Metadata/Result panel */}
           <div className="glass" style={{ padding: '20px', background: 'rgba(0,0,0,0.2)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', border: '1px solid rgba(255,255,255,0.05)' }}>
             <div>
-              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '10px' }}>[SERVICE SPECIFICATION]</div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '10px' }}>[WHAT WE USE]</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.85rem' }}>
                 <div>
                   <span style={{ color: '#ff79c6' }}>const</span> techStack = [
@@ -148,13 +148,16 @@ export default function Services() {
               className="btn btn-primary" 
               style={{ width: '100%', justifyContent: 'center', fontSize: '0.8rem' }}
             >
-              <FileCode size={14} /> // init_project
+              <FileCode size={14} /> // start a project
             </button>
           </div>
         </div>
       </div>
 
       <style>{`
+        .tab-button {
+          transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+        }
         .tab-button:hover {
           background: rgba(255, 255, 255, 0.02);
           color: var(--text-main);

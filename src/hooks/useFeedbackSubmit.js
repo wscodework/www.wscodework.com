@@ -1,34 +1,11 @@
-import { useState, useMemo } from 'react';
-
-const FEEDBACK_KEY = 'ws_feedbacks';
-
-function readFeedbacks() {
-  try {
-    const data = localStorage.getItem(FEEDBACK_KEY);
-    return data ? JSON.parse(data) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeFeedbacks(list) {
-  localStorage.setItem(FEEDBACK_KEY, JSON.stringify(list));
-}
-
-export function useStoredFeedbacks() {
-  const [feedbacks, setFeedbacks] = useState(readFeedbacks);
-
-  // Expose a refresh so parent can trigger re-read after submit
-  const refresh = useMemo(() => () => setFeedbacks(readFeedbacks()), []);
-
-  return useMemo(() => ({ list: feedbacks, refresh }), [feedbacks, refresh]);
-}
+import { useState, useCallback } from 'react';
+import { submitFeedback as fbSubmit } from '../lib/feedbackService';
 
 export default function useFeedbackSubmit(userEmail) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
-  const submitFeedback = async (rating, comment) => {
+  const submitFeedback = useCallback(async (rating, comment) => {
     if (!userEmail) {
       return { success: false, error: 'Authentication required' };
     }
@@ -41,8 +18,10 @@ export default function useFeedbackSubmit(userEmail) {
     setSubmitStatus(null);
 
     try {
-      const endpoint = import.meta.env.VITE_FEEDBACK_ENDPOINT;
+      await fbSubmit({ email: userEmail, rating, comment });
 
+      // Also try the old Google Apps Script endpoint as backup
+      const endpoint = import.meta.env.VITE_FEEDBACK_ENDPOINT;
       if (endpoint) {
         try {
           await fetch(endpoint, {
@@ -53,21 +32,9 @@ export default function useFeedbackSubmit(userEmail) {
             body: `action=submit_feedback&email=${encodeURIComponent(userEmail)}&rating=${rating}&comment=${encodeURIComponent(comment)}&timestamp=${Date.now()}`
           });
         } catch {
-          // Endpoint unavailable — continue with local storage
+          // Backup endpoint unavailable — Firestore already saved
         }
       }
-
-      const feedback = {
-        email: userEmail,
-        rating,
-        comment,
-        timestamp: Date.now(),
-        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
-      };
-
-      const all = readFeedbacks();
-      all.unshift(feedback);
-      writeFeedbacks(all);
 
       setSubmitStatus('success');
       return { success: true };
@@ -77,7 +44,7 @@ export default function useFeedbackSubmit(userEmail) {
     } finally {
       setIsSubmitting(false);
     }
-  };
+  }, [userEmail]);
 
   const clearStatus = () => setSubmitStatus(null);
 

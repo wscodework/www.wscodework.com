@@ -26,7 +26,7 @@ export default function Skills() {
           &lt; stack /&gt;
         </h2>
         <h3 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: '800', marginTop: '10px' }}>
-          Technical <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Capabilities</span>
+          Our <span className="glow-text" style={{ color: 'var(--primary-color)' }}>Toolbox</span>
         </h3>
       </div>
 
@@ -74,11 +74,14 @@ export default function Skills() {
       </div>
 
       <style>{`
+        .skill-card {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+        }
         .skill-card:hover {
           background: var(--bg-card-hover) !important;
           border-color: var(--primary-color) !important;
           box-shadow: var(--glow-shadow);
-          transform: translateY(-2px);
+          transform: translateY(-2px) scale(1.02);
         }
       `}</style>
     </section>

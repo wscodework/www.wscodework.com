@@ -1,0 +1,53 @@
+import { useState, useCallback } from 'react';
+
+const ADMIN_KEY = 'ws_admin_auth';
+const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
+
+function getStoredAuth() {
+  try {
+    const data = localStorage.getItem(ADMIN_KEY);
+    if (data) {
+      const parsed = JSON.parse(data);
+      if (parsed.authenticated && parsed.timestamp) {
+        if (Date.now() - parsed.timestamp < SESSION_DURATION) {
+          return true;
+        }
+        localStorage.removeItem(ADMIN_KEY);
+      }
+    }
+  } catch {
+    localStorage.removeItem(ADMIN_KEY);
+  }
+  return false;
+}
+
+export default function useAdminAuth() {
+  const [isAuthenticated, setIsAuthenticated] = useState(getStoredAuth);
+
+  const login = useCallback((password) => {
+    const hashed = btoa(password);
+    const expected = import.meta.env.VITE_ADMIN_PASSWORD_HASH;
+
+    if (!expected) {
+      return { success: false, error: 'Admin password not configured' };
+    }
+
+    if (hashed === expected) {
+      localStorage.setItem(ADMIN_KEY, JSON.stringify({
+        authenticated: true,
+        timestamp: Date.now(),
+      }));
+      setIsAuthenticated(true);
+      return { success: true };
+    }
+
+    return { success: false, error: 'Invalid password' };
+  }, []);
+
+  const logout = useCallback(() => {
+    localStorage.removeItem(ADMIN_KEY);
+    setIsAuthenticated(false);
+  }, []);
+
+  return { isAuthenticated, login, logout };
+}

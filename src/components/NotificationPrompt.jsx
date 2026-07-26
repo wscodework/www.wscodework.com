@@ -42,7 +42,7 @@ export default function NotificationPrompt() {
       setStatus('subscribed');
       try {
         new Notification('WS.CodeWork', {
-          body: 'You will be notified when new posts are published!',
+          body: 'Thanks for subscribing! We\'ll let you know when we have news.',
           icon: '/logo.webp',
           tag: 'ws-welcome',
         });
@@ -131,7 +131,7 @@ export default function NotificationPrompt() {
           fontSize: '0.78rem', fontFamily: 'var(--font-mono)', color: '#a0aec0',
           lineHeight: 1.6, marginBottom: '12px',
         }}>
-          <span style={{ color: 'var(--secondary-color)' }}>&gt;</span> Get notified when we publish new projects, articles, and updates.
+          <span style={{ color: 'var(--secondary-color)' }}>&gt;</span> Want to know when we post new work or updates?
         </div>
 
         {/* Actions */}

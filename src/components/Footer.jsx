@@ -35,7 +35,7 @@ export default function Footer() {
   };
 
   return (
-    <footer style={{
+    <footer className="animate-in" style={{
       borderTop: '1px solid rgba(255,255,255,0.05)',
       padding: '40px 5% 30px 5%',
       background: '#040508'
@@ -89,7 +89,7 @@ export default function Footer() {
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
             <Shield size={12} />
-            <span>Secure connection &amp; content authenticated</span>
+            <span>Your connection is secure</span>
           </div>
 
           <button
@@ -109,12 +109,12 @@ export default function Footer() {
             }}
             className="top-scroll-btn"
           >
-            <ArrowUp size={12} /> scroll_to_top()
+            <ArrowUp size={12} /> Back to top
           </button>
         </div>
       </div>
 
-      <div style={{
+      <div className="footer-copyright" style={{
         textAlign: 'center',
         fontSize: '0.7rem',
         color: 'var(--text-muted)',
@@ -127,15 +127,41 @@ export default function Footer() {
       <style>{`
         .footer-link {
           opacity: 0.7;
-          transition: all 0.3s;
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+          position: relative;
+        }
+        .footer-link::after {
+          content: '';
+          position: absolute;
+          bottom: -2px;
+          left: 0;
+          width: 0;
+          height: 1px;
+          background: var(--primary-color);
+          transition: width 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         .footer-link:hover {
           color: var(--primary-color);
           opacity: 1;
         }
+        .footer-link:hover::after {
+          width: 100%;
+        }
+        .footer-link:nth-child(1) { animation: fadeInUp 0.4s ease both; animation-delay: 0.1s; }
+        .footer-link:nth-child(2) { animation: fadeInUp 0.4s ease both; animation-delay: 0.15s; }
+        .footer-link:nth-child(3) { animation: fadeInUp 0.4s ease both; animation-delay: 0.2s; }
+        .footer-link:nth-child(4) { animation: fadeInUp 0.4s ease both; animation-delay: 0.25s; }
+        .top-scroll-btn {
+          transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
         .top-scroll-btn:hover {
-          text-shadow: 0 0 8px var(--primary-color);
-          transform: translateY(-2px);
+          text-shadow: 0 0 12px var(--primary-color);
+          transform: translateY(-2px) scale(1.05);
+        }
+        .footer-copyright {
+          opacity: 0;
+          animation: fadeInUp 0.5s ease forwards;
+          animation-delay: 0.4s;
         }
         @media (max-width: 600px) {
           .footer-content {
