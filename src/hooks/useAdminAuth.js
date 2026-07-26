@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 
 const ADMIN_KEY = 'ws_admin_auth';
+const ADMIN_PW_KEY = 'ws_admin_password';
 const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 function getStoredAuth() {
@@ -21,12 +22,16 @@ function getStoredAuth() {
   return false;
 }
 
+function getExpectedHash() {
+  return localStorage.getItem(ADMIN_PW_KEY) || import.meta.env.VITE_ADMIN_PASSWORD_HASH || '';
+}
+
 export default function useAdminAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState(getStoredAuth);
 
   const login = useCallback((password) => {
     const hashed = btoa(password);
-    const expected = import.meta.env.VITE_ADMIN_PASSWORD_HASH;
+    const expected = getExpectedHash();
 
     if (!expected) {
       return { success: false, error: 'Admin password not configured' };
@@ -44,10 +49,27 @@ export default function useAdminAuth() {
     return { success: false, error: 'Invalid password' };
   }, []);
 
+  const changePassword = useCallback((currentPassword, newPassword) => {
+    const currentHashed = btoa(currentPassword);
+    const expected = getExpectedHash();
+
+    if (currentHashed !== expected) {
+      return { success: false, error: 'Current password is incorrect' };
+    }
+
+    if (!newPassword || newPassword.length < 4) {
+      return { success: false, error: 'New password must be at least 4 characters' };
+    }
+
+    const newHashed = btoa(newPassword);
+    localStorage.setItem(ADMIN_PW_KEY, newHashed);
+    return { success: true };
+  }, []);
+
   const logout = useCallback(() => {
     localStorage.removeItem(ADMIN_KEY);
     setIsAuthenticated(false);
   }, []);
 
-  return { isAuthenticated, login, logout };
+  return { isAuthenticated, login, changePassword, logout };
 }

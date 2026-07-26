@@ -14,6 +14,8 @@ import {
   Filter,
   Search,
   AlertTriangle,
+  Settings,
+  Key,
 } from 'lucide-react';
 import useAdminAuth from '../hooks/useAdminAuth';
 import { getAllFeedbacks, updateFeedbackStatus, deleteFeedback } from '../lib/feedbackService';
@@ -61,7 +63,7 @@ function ActionToast({ message, type, onDismiss }) {
 }
 
 export default function AdminDashboard() {
-  const { isAuthenticated, logout } = useAdminAuth();
+  const { isAuthenticated, logout, changePassword } = useAdminAuth();
   const navigate = useNavigate();
   const [feedbacks, setFeedbacks] = useState([]);
   const [notifications, setNotifications] = useState([]);
@@ -75,6 +77,10 @@ export default function AdminDashboard() {
   const [notifSending, setNotifSending] = useState(false);
   const [toast, setToast] = useState(null);
   const [loadingAction, setLoadingAction] = useState(null);
+  const [pwCurrent, setPwCurrent] = useState('');
+  const [pwNew, setPwNew] = useState('');
+  const [pwConfirm, setPwConfirm] = useState('');
+  const [pwChanging, setPwChanging] = useState(false);
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -168,6 +174,30 @@ export default function AdminDashboard() {
     }
   }, [showToast]);
 
+  const handleChangePassword = useCallback(async (e) => {
+    e.preventDefault();
+    if (pwNew !== pwConfirm) {
+      showToast('New passwords do not match');
+      return;
+    }
+    setPwChanging(true);
+    try {
+      const result = changePassword(pwCurrent, pwNew);
+      if (result.success) {
+        showToast('Password changed successfully', 'success');
+        setPwCurrent('');
+        setPwNew('');
+        setPwConfirm('');
+      } else {
+        showToast(result.error);
+      }
+    } catch (err) {
+      showToast(`Failed to change password: ${err.message}`);
+    } finally {
+      setPwChanging(false);
+    }
+  }, [pwCurrent, pwNew, pwConfirm, changePassword, showToast]);
+
   const handleLogout = useCallback(() => {
     logout();
     navigate('/admin');
@@ -227,6 +257,13 @@ export default function AdminDashboard() {
           >
             <Bell size={15} />
             Notifications
+          </button>
+          <button
+            className={`admin-nav-btn ${activeTab === 'settings' ? 'active' : ''}`}
+            onClick={() => setActiveTab('settings')}
+          >
+            <Settings size={15} />
+            Settings
           </button>
         </nav>
 
@@ -469,6 +506,71 @@ export default function AdminDashboard() {
                   ))
                 )}
               </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'settings' && (
+          <div className="admin-settings-panel">
+            <div className="admin-panel-header">
+              <h2>Settings</h2>
+              <p>Manage your admin account</p>
+            </div>
+
+            <div className="glass" style={{ padding: '24px', border: '1px solid var(--border-color)', borderRadius: '12px', maxWidth: '400px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px' }}>
+                <Key size={16} style={{ color: 'var(--primary-color)' }} />
+                <h3 style={{ fontSize: '1rem', fontFamily: 'var(--font-mono)' }}>Change Password</h3>
+              </div>
+
+              <form onSubmit={handleChangePassword} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                <div>
+                  <label style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
+                    Current Password
+                  </label>
+                  <input
+                    type="password"
+                    value={pwCurrent}
+                    onChange={(e) => setPwCurrent(e.target.value)}
+                    className="admin-notif-input"
+                    required
+                  />
+                </div>
+                <div>
+                  <label style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
+                    New Password
+                  </label>
+                  <input
+                    type="password"
+                    value={pwNew}
+                    onChange={(e) => setPwNew(e.target.value)}
+                    className="admin-notif-input"
+                    minLength={4}
+                    required
+                  />
+                </div>
+                <div>
+                  <label style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', display: 'block', marginBottom: '6px' }}>
+                    Confirm New Password
+                  </label>
+                  <input
+                    type="password"
+                    value={pwConfirm}
+                    onChange={(e) => setPwConfirm(e.target.value)}
+                    className="admin-notif-input"
+                    minLength={4}
+                    required
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={pwChanging || !pwCurrent || !pwNew || !pwConfirm}
+                  className="btn btn-primary"
+                  style={{ marginTop: '4px' }}
+                >
+                  {pwChanging ? '> Changing...' : '// update_password'}
+                </button>
+              </form>
             </div>
           </div>
         )}
