@@ -47,9 +47,9 @@ function MainSite() {
   );
 }
 
-function App() {
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <PageLoader />
       <Routes>
@@ -122,6 +122,14 @@ function App() {
           75% { transform: translate(-15px, -30px) scale(0.98); }
         }
       `}</style>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

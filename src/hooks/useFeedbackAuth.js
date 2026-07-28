@@ -3,6 +3,7 @@ import { useState } from 'react';
 const AUTH_KEY = 'ws_feedback_auth';
 
 function getInitialAuth() {
+  if (typeof window === 'undefined') return { isAuthenticated: false, email: '' };
   try {
     const data = localStorage.getItem(AUTH_KEY);
     if (data) {
@@ -16,7 +17,7 @@ function getInitialAuth() {
       }
     }
   } catch {
-    localStorage.removeItem(AUTH_KEY);
+    try { localStorage.removeItem(AUTH_KEY); } catch {}
   }
   return { isAuthenticated: false, email: '' };
 }

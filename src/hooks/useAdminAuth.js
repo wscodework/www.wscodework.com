@@ -5,6 +5,7 @@ const ADMIN_PW_KEY = 'ws_admin_password';
 const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
 
 function getStoredAuth() {
+  if (typeof window === 'undefined') return false;
   try {
     const data = localStorage.getItem(ADMIN_KEY);
     if (data) {
@@ -17,12 +18,13 @@ function getStoredAuth() {
       }
     }
   } catch {
-    localStorage.removeItem(ADMIN_KEY);
+    try { localStorage.removeItem(ADMIN_KEY); } catch {}
   }
   return false;
 }
 
 function getExpectedHash() {
+  if (typeof window === 'undefined') return import.meta.env.VITE_ADMIN_PASSWORD_HASH || '';
   return localStorage.getItem(ADMIN_PW_KEY) || import.meta.env.VITE_ADMIN_PASSWORD_HASH || '';
 }
 

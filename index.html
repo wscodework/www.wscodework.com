@@ -7,6 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://wscodework.vercel.app/" />
 
+  <!-- Preload OG image for faster social previews -->
+  <link rel="preload" as="image" type="image/webp" href="/og-image.webp" />
+  <link rel="preload" as="image" type="image/png" href="/og-image.png" />
+
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,12 +36,14 @@
   <meta property="og:title" content="WSCodeWork — Custom Software Development & Tech Consulting" />
   <meta property="og:description"
     content="We build custom software, modernize existing apps, and offer straightforward tech consulting. Let's solve your business challenges together." />
-  <meta property="og:image" content="https://wscodework.vercel.app/logo.webp" />
+  <meta property="og:image" content="https://wscodework.vercel.app/og-image.webp" />
   <meta property="og:image:alt" content="WSCodeWork — Custom Software & Tech Consulting" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/webp" />
   <meta property="og:site_name" content="WSCodeWork" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:updated_time" content="2026-07-28" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -45,7 +51,7 @@
   <meta name="twitter:title" content="WSCodeWork — Custom Software Development & Tech Consulting" />
   <meta name="twitter:description"
     content="We build custom software, modernize existing apps, and offer straightforward tech consulting. Let's solve your business challenges together." />
-  <meta name="twitter:image" content="https://wscodework.vercel.app/logo.webp" />
+  <meta name="twitter:image" content="https://wscodework.vercel.app/og-image.png" />
   <meta name="twitter:image:alt" content="WSCodeWork — Custom Software & Tech Consulting" />
 
   <!-- Additional SEO -->
@@ -63,7 +69,7 @@
       "@type": "ProfessionalService",
       "name": "WSCodeWork",
       "url": "https://wscodework.vercel.app/",
-      "logo": "https://wscodework.vercel.app/logo.webp",
+      "logo": "https://wscodework.vercel.app/og-image.png",
       "description": "Custom software development, app maintenance, and tech consulting for businesses that need reliable, tailored solutions.",
       "address": {
         "@type": "PostalAddress",
@@ -138,7 +144,7 @@
   </script>
 </head>
 <body>
-  <div id="root"></div>
+  <div id="root"><!--app-html--></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 

@@ -4,6 +4,7 @@ import { Bell, X, BellOff } from 'lucide-react';
 const STORAGE_KEY = 'ws_notif_pref';
 
 function getPermissionState() {
+  if (typeof window === 'undefined') return 'unknown';
   try {
     const val = localStorage.getItem(STORAGE_KEY);
     if (val === 'dismissed' || val === 'subscribed') return val;
