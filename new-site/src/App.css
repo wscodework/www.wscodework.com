@@ -408,3 +408,25 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 .review-form legend{margin:0 0 6px;float:none}
 .review-form .review-avatars>div{gap:8px}
+
+/* admin */
+.admin-page{padding:128px 0 90px;background:#f7faf9;min-height:80vh;color:#162b33}
+.admin-login{max-width:460px}.admin-login h1{font-size:2.2rem;margin:0 0 20px}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.admin-head h1{font-size:2.4rem;margin:0}.admin-head span{color:#526b72;font-size:.9rem;margin-right:14px}
+.admin-link{background:none;border:0;color:#126f74;cursor:pointer;font:inherit;text-decoration:underline}
+.admin-tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.admin-tabs button{padding:9px 16px;border-radius:999px;border:1px solid #cfe0e0;background:#fff;color:#35525a;cursor:pointer;font:inherit;font-size:.9rem}
+.admin-tabs button[aria-selected=true]{background:#0c2a43;border-color:#0c2a43;color:#fff}.admin-tabs b{margin-left:4px;opacity:.7}
+.admin-empty{color:#6b858b}
+.admin-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.admin-card{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;padding:18px;border:1px solid #d9e5e5;border-radius:14px;background:#fff}
+.admin-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.admin-line span{color:#526b72;font-size:.9rem}
+.admin-stars{display:inline-flex;gap:1px;color:#e5a100}
+.admin-body p{margin:8px 0;line-height:1.55;overflow-wrap:anywhere}.admin-body small{color:#6b858b}
+.admin-actions{display:grid;gap:8px;min-width:150px}
+.admin-actions button{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 12px;border-radius:10px;border:1px solid #cfe0e0;background:#fff;color:#25414a;cursor:pointer;font:inherit;font-size:.85rem}
+.admin-actions button:hover{background:#eef5f6}.admin-actions .admin-ok{background:#176f73;border-color:#176f73;color:#fff}.admin-actions .admin-ok:hover{background:#125b5e}
+.admin-actions .admin-danger{background:#b42339;border-color:#b42339;color:#fff}.admin-actions .admin-danger-quiet{color:#b42339}
+.admin-actions button[disabled]{opacity:.6;cursor:wait}
+@media(max-width:700px){.admin-page{padding-top:100px}.admin-card{grid-template-columns:auto 1fr}.admin-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}}

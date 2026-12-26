@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage'
 import AuroraBackgroundDemo from './components/aurora-background-demo'
 const ProjectPage = lazy(() => import('./pages/ProjectPage').then((m) => ({ default: m.ProjectPage })))
 const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })))
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })))
 const StudioFooter = lazy(() => import('./components/StudioFooter').then((m) => ({ default: m.StudioFooter })))
@@ -38,6 +39,7 @@ function SiteRoutes() {
         <Route path="/work/:slug" element={<ProjectPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/review" element={<ReviewPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense></ErrorBoundary>

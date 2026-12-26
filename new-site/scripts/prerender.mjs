@@ -91,6 +91,7 @@ const pages = [
     body: projectBody(p),
     ld: [crumbs([['Home', '/'], ['Work', '/#work'], [p.name, '/work/' + p.slug]]), { '@context': 'https://schema.org', '@type': 'WebPage', name: seo.projectSeo(p).title, description: p.summary, url: SITE_URL + '/work/' + p.slug, isPartOf: { '@id': SITE_URL + '/#organization' } }],
   })),
+  { page: seo.adminSeo, file: 'admin.html', body: shell(`<h1>Admin</h1>`), ld: [] },
   { page: seo.notFoundSeo, file: '404.html', body: shell(`<h1>This page does not exist.</h1><p><a href="/">Back to home</a></p>`), ld: [] },
 ]
 

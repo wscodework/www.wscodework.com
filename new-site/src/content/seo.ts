@@ -15,6 +15,7 @@ export const projectSeo = (project: Project): PageSeo => ({
   description: project.summary + ' A WSCodeWork case study: the problem, what we built and the result.',
   path: '/work/' + project.slug,
 })
+export const adminSeo: PageSeo = { title: 'Admin | WSCodeWork', description: 'Private admin area.', path: '/admin', noindex: true }
 export const notFoundSeo: PageSeo = { title: 'Page not found | WSCodeWork', description: 'This page does not exist.', path: '/404', noindex: true }
 
 export const allSeoPages = (): PageSeo[] => [homeSeo, contactSeo, reviewSeo, ...projects.map(projectSeo)]
