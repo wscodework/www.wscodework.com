@@ -1,0 +1,179 @@
+.review-stack {
+  --rs-inner: max(4px, calc(var(--rs-radius) - 6px));
+  --rs-muted: color-mix(in srgb, var(--rs-ink) 68%, transparent);
+  display: flex;
+  justify-content: center;
+  container-type: inline-size;
+  max-width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
+  color: var(--rs-ink);
+}
+.review-stack__panel {
+  max-width: 100%;
+  background: var(--rs-bg);
+  box-shadow: 0 2px 3px #0000000a, 0 18px 36px -14px #0b223a66;
+  overflow: hidden;
+  padding: 6px;
+  box-sizing: border-box;
+}
+.review-stack__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: calc(var(--rs-size) + 10px);
+}
+.review-stack__tap {
+  box-sizing: border-box;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+}
+.review-stack__tap:focus-visible {
+  outline: 2px solid color-mix(in srgb, currentColor 55%, transparent);
+  outline-offset: 1px;
+}
+.review-stack__toggle {
+  position: absolute;
+  inset: 0;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 540;
+  gap: 4px;
+  padding-right: 2px;
+  border-radius: var(--rs-inner);
+}
+.review-stack__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.review-stack__collapse {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--rs-muted);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review-stack__collapse { transition: background 160ms ease; }
+}
+.review-stack__collapse:hover { background: color-mix(in srgb, var(--rs-ink) 9%, transparent); }
+.review-stack__mark {
+  justify-content: center;
+  position: absolute;
+  left: 5px;
+  width: var(--rs-size);
+  height: var(--rs-size);
+  border-radius: 50%;
+}
+.review-stack__icon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2.5px var(--rs-bg);
+  overflow: hidden;
+}
+.review-stack__icon svg { display: block; width: 100%; height: 100%; }
+.review-stack__active {
+  position: absolute;
+  bottom: -6px;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--rs-ink);
+}
+.review-stack__navigation {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  right: 38px;
+  gap: 2px;
+}
+.review-stack__arrow {
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .review-stack__arrow { transition: background 160ms ease, transform 140ms ease; }
+  .review-stack__arrow:active { transform: scale(0.94); }
+}
+.review-stack__arrow:hover { background: color-mix(in srgb, var(--rs-ink) 9%, transparent); }
+.review-stack__clip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+}
+.review-stack__body { overflow: hidden; min-height: 0; }
+.review-stack__page {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  margin-top: 8px;
+  width: calc(100cqw - 12px);
+  background: #ffffff0d;
+  border-radius: var(--rs-inner);
+  box-shadow: inset 0 0 0 1px #ffffff14;
+}
+.review-stack__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: inherit;
+}
+.review-stack__slide {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 16px 16px 18px;
+}
+.review-stack__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--rs-muted);
+  font-weight: 500;
+  line-height: 17px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.review-stack__headline {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.review-stack__stars { display: inline-flex; gap: 1px; color: #ffc94d; flex-shrink: 0; }
+.review-stack__excerpt {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 21px;
+  color: color-mix(in srgb, var(--rs-ink) 86%, transparent);
+}
