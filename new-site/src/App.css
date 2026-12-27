@@ -456,3 +456,28 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .shot-gallery-stage{height:clamp(420px,72svh,520px)}
 }
 @media(hover:none){.tilt-card{animation-duration:9s}}
+
+/* mobile navigation: full-width dropdown under the header */
+@media(max-width:700px){
+.site-header{height:68px}
+.header-inner{gap:12px}
+.menu-toggle{width:44px;height:44px;margin-right:-10px;border-radius:12px;cursor:pointer;transition:background .2s ease}
+.menu-toggle:hover,.menu-toggle:focus-visible{background:rgba(23,48,55,.08)}
+.site-header .main-nav{display:flex;position:absolute;top:100%;left:0;right:0;z-index:80;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:6px 18px 20px;background:#fff;border-bottom:1px solid #d4e5e5;box-shadow:0 22px 40px rgba(11,38,56,.14);opacity:0;visibility:hidden;transform:translateY(-8px);pointer-events:none;transition:opacity .22s ease,transform .22s ease,visibility 0s linear .22s}
+.site-header .main-nav.is-open{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .22s ease,transform .22s ease}
+.site-header .main-nav a{display:flex;align-items:center;min-height:50px;padding:0 4px;border-radius:0;border-bottom:1px solid #e3eeee;font-size:1.05rem;font-weight:500;color:#173139}
+.site-header .main-nav a:last-of-type{border-bottom:0}
+.site-header .main-nav a.nav-mobile-contact{justify-content:center;min-height:50px;margin-top:14px;border:0;border-radius:999px;background:#126c70;color:#fff;font-weight:700}
+.site-header .main-nav a.nav-mobile-contact:hover{background:#0e5a5d;color:#fff}
+}
+@media(min-width:701px){.nav-mobile-contact{display:none!important}}
+@media(prefers-reduced-motion:reduce){.site-header .main-nav,.site-header .main-nav.is-open{transition:none}}
+
+/* phone: intro image and gallery */
+@media(max-width:700px){
+.intro-section{padding-top:56px;padding-bottom:40px}
+.intro-heading h2{font-size:clamp(2rem,9vw,2.6rem);line-height:1.1}
+.intro-section .max-w-5xl.-mt-12,.intro-section .border-4{margin-top:10px!important;padding:6px!important;border-width:3px!important;border-radius:18px!important}
+.intro-section .border-4>div{padding:0!important;border-radius:12px!important}
+.shot-gallery-stage{height:clamp(300px,82vw,400px)}
+}
