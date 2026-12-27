@@ -559,7 +559,7 @@ const Hyperspeed = ({
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
     renderer.outputColorSpace = THREE.LinearSRGBColorSpace
     renderer.autoClear = false
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 700 ? 1.5 : 2))
     container.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()

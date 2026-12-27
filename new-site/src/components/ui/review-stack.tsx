@@ -93,7 +93,7 @@ export default function ReviewStack({
       ref={ref}
       className={('review-stack ' + className).trim()}
       onKeyDown={onKeyDown}
-      style={{ '--rs-bg': surfaceColor, '--rs-ink': color, '--rs-size': size + 'px', '--rs-radius': radius + 'px', width, ...style } as CSSProperties}
+      style={{ '--rs-bg': surfaceColor, '--rs-ink': color, '--rs-size': size + 'px', '--rs-radius': radius + 'px', width: 'min(' + width + 'px, 100%)', ...style } as CSSProperties}
     >
       <motion.div
         className="review-stack__panel"

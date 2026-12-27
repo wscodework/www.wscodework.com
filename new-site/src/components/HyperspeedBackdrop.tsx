@@ -5,11 +5,11 @@ type Mode = 'idle' | 'live' | 'lite'
 
 /**
  * Hyperspeed light-trail backdrop for the footer.
- * The WebGL scene loads only when the footer is about to scroll into view, is skipped on phones,
- * with reduced motion and on software renderers, and steps down to a static glow if frames run slow.
+ * The WebGL scene loads only when the footer is about to scroll into view, is skipped with reduced motion
+ * and on software renderers, runs lighter on phones, and steps down to a CSS glow if frames run slow.
  */
 function shouldUseLite() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 700px)').matches) return true
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
   const gl = document.createElement('canvas').getContext('webgl')
   if (!gl) return true
   const info = gl.getExtension('WEBGL_debug_renderer_info')
@@ -19,6 +19,7 @@ function shouldUseLite() {
 }
 
 export function HyperspeedBackdrop({ force = false }: { force?: boolean }) {
+  const small = typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches
   const host = useRef<HTMLDivElement>(null)
   const [mode, setMode] = useState<Mode>(() => (!force && shouldUseLite() ? 'lite' : 'idle'))
 
@@ -58,8 +59,8 @@ export function HyperspeedBackdrop({ force = false }: { force?: boolean }) {
     {mode === 'live' && <Suspense fallback={null}>
       <Hyperspeed
         curve="gentle" curvature={0.9} speed={0.7} boost={3.5} fov={85} boostFov={120}
-        lanes={3} roadWidth={10} medianWidth={2} density={26} trailLength={1} lightSize={1.1}
-        poles={14} dust={70} glow={0.55} reflections={0.35} roadOpacity={0.04} steer={0.3}
+        lanes={3} roadWidth={10} medianWidth={2} density={small ? 15 : 26} trailLength={1} lightSize={1.1}
+        poles={small ? 8 : 14} dust={small ? 34 : 70} glow={0.55} reflections={0.35} roadOpacity={0.04} steer={0.3}
         tailColors={['#a5b4fc', '#c4b5fd', '#818cf8']}
         headColors={['#7dd3fc', '#38bdf8', '#e0f2fe']}
         poleColors={['#7dd3fc']}

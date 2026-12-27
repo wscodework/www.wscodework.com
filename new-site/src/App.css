@@ -430,3 +430,29 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .admin-actions .admin-danger{background:#b42339;border-color:#b42339;color:#fff}.admin-actions .admin-danger-quiet{color:#b42339}
 .admin-actions button[disabled]{opacity:.6;cursor:wait}
 @media(max-width:700px){.admin-page{padding-top:100px}.admin-card{grid-template-columns:auto 1fr}.admin-actions{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+
+/* phones and small tablets */
+.review-form{min-width:0}
+@media(max-width:900px){
+.review-layout-page{grid-template-columns:minmax(0,1fr)}
+.reviews-layout{grid-template-columns:minmax(0,1fr)}
+.reviews-stage{max-width:100%}
+.contact-layout{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+.case-viewer-wrap{height:clamp(330px,92vw,440px);margin-top:26px}
+.case-viewer{border-radius:16px}
+.case-viewer .liquid-drag{border-radius:16px}
+.case-viewer .liquid-drag__arrow{top:auto;bottom:12px;transform:none;width:38px}
+.case-viewer .liquid-drag__prev{left:calc(50% - 46px)}
+.case-viewer .liquid-drag__next{right:calc(50% - 46px)}
+.review-avatars>div{grid-template-columns:repeat(4,minmax(0,1fr))}
+.review-avatar svg{width:100%;height:auto;max-width:52px}
+.admin-actions button{padding:10px 12px}
+.tilt-stage{padding-inline:12px}
+}
+@media(max-width:380px){
+.review-form{padding:18px}
+.shot-gallery-stage{height:clamp(420px,72svh,520px)}
+}
+@media(hover:none){.tilt-card{animation-duration:9s}}

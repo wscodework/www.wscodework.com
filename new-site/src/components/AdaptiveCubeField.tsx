@@ -9,7 +9,7 @@ export function AdaptiveCubeField() {
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(max-width: 700px)').matches) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setMode('lite')
         return
       }
