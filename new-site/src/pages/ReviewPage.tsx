@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Star } from 'lucide-react'
+import { ArrowLeft, Camera, Star, X } from 'lucide-react'
 import { Avatar } from '../components/Avatar'
 import { avatarIds } from '../components/avatar-data'
 import { submitReview } from '../lib/reviews'
+import { photoToAvatar } from '../lib/photo'
 import { site } from '../content/site'
 import { usePageMeta } from '../lib/seo'
 import { reviewSeo } from '../content/seo'
@@ -13,6 +14,9 @@ type Status = 'idle' | 'sending' | 'done' | 'error'
 export function ReviewPage() {
   const copy = site.reviews.page
   const [avatar, setAvatar] = useState(avatarIds[0])
+  const [photo, setPhoto] = useState('')
+  const [photoProblem, setPhotoProblem] = useState('')
+  const picker = useRef<HTMLInputElement>(null)
   const [rating, setRating] = useState(5)
   const [text, setText] = useState('')
   const [status, setStatus] = useState<Status>('idle')
@@ -23,6 +27,21 @@ export function ReviewPage() {
     setError(message)
     setStatus('error')
   }
+
+  const choosePhoto = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    try {
+      const result = await photoToAvatar(file)
+      setPhoto(result)
+      setAvatar(result)
+      setPhotoProblem('')
+    } catch {
+      setPhotoProblem(copy.photoError)
+    }
+  }
+  const removePhoto = () => { setPhoto(''); setAvatar(avatarIds[0]) }
 
   const send = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -52,8 +71,21 @@ export function ReviewPage() {
     {status === 'done' ? <div className="review-thanks" role="status"><Avatar id={avatar} size={72} /><p>{copy.thanks}</p><Link className="button button-primary" to="/">{copy.back}</Link></div> : <form className="contact-form review-form" onSubmit={send} noValidate>
       <fieldset className="review-avatars"><legend>{copy.avatarLabel}</legend>
         <div role="radiogroup" aria-label={copy.avatarLabel}>
-          {avatarIds.map((id) => <button key={id} type="button" role="radio" aria-checked={avatar === id} aria-label={'Avatar ' + id} className="review-avatar" data-on={avatar === id || undefined} onClick={() => setAvatar(id)}><Avatar id={id} size={52} /></button>)}
+          {avatarIds.map((id) => <button key={id} type="button" role="radio" aria-checked={avatar === id} aria-label={'Avatar ' + id} className="review-avatar" data-on={avatar === id || undefined} onClick={() => { setAvatar(id); setPhoto('') }}><Avatar id={id} size={52} /></button>)}
         </div>
+        <div className="review-photo">
+          {photo ? <img className="review-photo-preview" src={photo} alt="Your chosen photo" width={56} height={56} /> : <span className="review-photo-empty" aria-hidden="true"><Camera size={22} /></span>}
+          <div>
+            <p className="review-photo-title">{copy.photoLabel}</p>
+            <div className="review-photo-actions">
+              <button type="button" className="review-photo-button" onClick={() => picker.current?.click()}>{photo ? copy.photoChange : copy.photoUpload}</button>
+              {photo && <button type="button" className="review-photo-button review-photo-remove" onClick={removePhoto}><X size={14} /> {copy.photoRemove}</button>}
+            </div>
+          </div>
+          <input ref={picker} className="review-photo-input" type="file" accept="image/*" onChange={choosePhoto} aria-label={copy.photoUpload} />
+        </div>
+        <small className="review-photo-note">{copy.photoNote}</small>
+        {photoProblem && <p className="review-error" role="alert">{photoProblem}</p>}
       </fieldset>
       <label htmlFor="rv-name">{copy.name}</label>
       <input id="rv-name" name="name" maxLength={60} autoComplete="name" required />
@@ -70,6 +102,7 @@ export function ReviewPage() {
       <textarea id="rv-text" rows={6} maxLength={800} value={text} onChange={(event) => setText(event.target.value)} required />
       <small>{text.length} / 800</small>
       <input className="review-trap" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <small className="review-privacy">Your details are used as described in our <Link to="/privacy">privacy policy</Link>.</small>
       {status === 'error' && <p className="review-error" role="alert">{error}</p>}
       <button className="button button-primary" type="submit" disabled={status === 'sending'}>{status === 'sending' ? copy.sending : copy.submit}</button>
     </form>}

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEv
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronDown, ChevronLeft, ChevronRight, Star } from 'lucide-react'
 import { Avatar } from '../Avatar'
-import { findLook } from '../avatar-data'
+import { findLook, isPhotoAvatar } from '../avatar-data'
 import type { Review } from '../../lib/reviews'
 import './review-stack.css'
 
@@ -147,7 +147,7 @@ export default function ReviewStack({
                 transition={spring}
                 onClick={() => select(n, Math.sign(n - index))}
               >
-                <span className="review-stack__icon" style={{ background: findLook(review.avatar).bg }} aria-hidden="true">
+                <span className="review-stack__icon" style={{ background: isPhotoAvatar(review.avatar) ? '#1b4566' : findLook(review.avatar).bg }} aria-hidden="true">
                   <Avatar id={review.avatar} size={size} />
                 </span>
                 <motion.span className="review-stack__active" aria-hidden="true" initial={false} animate={{ scaleX: open && chosen ? 1 : 0 }} transition={spring} />

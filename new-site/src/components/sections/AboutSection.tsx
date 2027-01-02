@@ -17,7 +17,10 @@ export function AboutSection() {
         <h2 id="about-title">{site.about.title}</h2>
         <p>{site.about.description}</p>
         <p className="about-note">{site.about.note}</p>
-        <Link className="text-link" to="/contact">Work with us <ArrowUpRight size={18} /></Link>
+        <ul className="about-founders" aria-label="Founders">
+          {site.team.founders.map((person) => <li key={person.name}><strong>{person.name}</strong><span>{person.role}</span></li>)}
+        </ul>
+        <Link className="text-link" to="/about">{site.team.link} <ArrowUpRight size={18} /></Link>
       </motion.div>
     </div>
   </section>

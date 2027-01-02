@@ -1,4 +1,4 @@
-import { avatarIds } from '../components/avatar-data'
+import { avatarIds, isPhotoAvatar } from '../components/avatar-data'
 
 export type Review = { id: string; name: string; role: string; rating: number; comment: string; avatar: string; createdAt: string }
 export type ReviewInput = { name: string; role: string; email: string; rating: number; comment: string; avatar: string }
@@ -25,7 +25,7 @@ export async function fetchApprovedReviews(signal?: AbortSignal): Promise<Review
       role: String(row.role ?? ''),
       rating: Math.min(5, Math.max(1, Number(row.rating) || 5)),
       comment: String(row.comment),
-      avatar: avatarIds.includes(String(row.avatar)) ? String(row.avatar) : avatarIds[0],
+      avatar: isPhotoAvatar(String(row.avatar)) ? String(row.avatar) : avatarIds.includes(String(row.avatar)) ? String(row.avatar) : avatarIds[0],
       createdAt: String(row.timestamp ?? ''),
     }))
 }
@@ -42,7 +42,7 @@ export async function submitReview(input: ReviewInput) {
       email: input.email.trim(),
       rating: input.rating,
       comment: input.comment.trim(),
-      avatar: input.avatar,
+      avatar: isPhotoAvatar(input.avatar) || avatarIds.includes(input.avatar) ? input.avatar : avatarIds[0],
       status: 'pending',
     }),
   })

@@ -24,3 +24,6 @@ export const avatarIds = avatarLooks.map((look) => look.id)
 
 export const findLook = (id?: string | null) => avatarLooks.find((look) => look.id === id) ?? avatarLooks[0]
 
+
+/** A reviewer's own photo, stored as a small square JPEG data URL (made in the browser, see lib/photo.ts). */
+export const isPhotoAvatar = (value?: string | null): value is string => typeof value === 'string' && value.length <= 60000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(value)

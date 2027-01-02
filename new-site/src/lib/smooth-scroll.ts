@@ -15,7 +15,7 @@ export function startSmoothScroll() {
 
 /** Jump or glide to a target, using Lenis when it is running and the browser otherwise. */
 export function scrollToTarget(target: number | HTMLElement, immediate = false) {
-  if (instance) { instance.scrollTo(target, { immediate, offset: typeof target === 'number' ? 0 : -70 }); return }
+  if (instance) { instance.scrollTo(target, { immediate, offset: 0 }); return }
   if (typeof target === 'number') window.scrollTo({ top: target, behavior: immediate ? 'instant' : 'smooth' })
   else target.scrollIntoView({ behavior: immediate ? 'instant' : 'smooth' })
 }

@@ -20,4 +20,18 @@ export const screens: Record<string, Screen[]> = {
     { title: 'Skill gaps', background: '#c8def0', color: '#12293d' },
     { title: 'What to fix', background: '#d3e6dd', color: '#12332a' },
   ],
+  'pdf-toolkit': [
+    { title: 'Every tool in one place', background: '#ecd9bd', color: '#3a2412' },
+    { title: 'Edit a PDF', background: '#eadcc6', color: '#3a2a16' },
+    { title: 'Compress a PDF', background: '#e6d3b4', color: '#3a2412' },
+    { title: 'Merge PDF files', background: '#efe0c8', color: '#3a2a16' },
+  ],
+  'reqbot': [
+    { title: 'Sign in to start', background: '#cfe6da', color: '#0f3324' },
+    { title: 'What the draft contains', background: '#e6ecd3', color: '#26330f' },
+  ],
+  'humanuml': [
+    { title: 'Five stages', background: '#cfe3f2', color: '#10283c' },
+    { title: 'How sentences are read', background: '#d5e6e4', color: '#0f2d33' },
+  ],
 }

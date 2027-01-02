@@ -6,6 +6,7 @@ type Mode = 'checking' | 'webgl' | 'lite'
 export function AdaptiveCubeField() {
   const [mode, setMode] = useState<Mode>('checking')
   const host = useRef<HTMLDivElement>(null)
+  const [phone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 700px)').matches)
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -45,7 +46,7 @@ export function AdaptiveCubeField() {
           frame = window.requestAnimationFrame(tick)
         } else {
           samples.sort((a, b) => a - b)
-          if (samples[5] > 28) setMode('lite')
+          if (samples[5] > (phone ? 42 : 28)) setMode('lite')
         }
       }
       frame = window.requestAnimationFrame(tick)
@@ -55,9 +56,9 @@ export function AdaptiveCubeField() {
       window.clearTimeout(timeout)
       window.cancelAnimationFrame(frame)
     }
-  }, [mode])
+  }, [mode, phone])
 
   return <div ref={host} className="cube-performance-host">
-    {mode === 'webgl' ? <Suspense fallback={<div className="cube-lite" />}><BackgroundCubesGrid variant="isometric" cellSize={82} gap={0.05} topColor="#c7e2e0" leftColor="#66a5a3" rightColor="#82bbb8" glowColor="#cffff8" glow={.9} amplitude={.55} speed={3.8} damping={.56} idleDelay={.15} idleRipples /></Suspense> : <div className="cube-lite"><div className="cube-lite-wave" /></div>}
+    {mode === 'webgl' ? <Suspense fallback={<div className="cube-lite" />}><BackgroundCubesGrid variant="isometric" cellSize={phone ? 104 : 82} gap={0.05} topColor="#c7e2e0" leftColor="#66a5a3" rightColor="#82bbb8" glowColor="#cffff8" glow={.9} amplitude={.55} speed={3.8} damping={.56} idleDelay={.15} idleRipples /></Suspense> : <div className="cube-lite"><div className="cube-lite-wave" /></div>}
   </div>
 }

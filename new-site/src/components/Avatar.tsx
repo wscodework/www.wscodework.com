@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { findLook, type Look } from './avatar-data'
+import { findLook, isPhotoAvatar, type Look } from './avatar-data'
 
 function hairBack(look: Look) {
   switch (look.style) {
@@ -22,6 +22,7 @@ function hairFront(look: Look) {
 }
 
 export function Avatar({ id, size = 40, className, style }: { id?: string | null; size?: number; className?: string; style?: CSSProperties }) {
+  if (isPhotoAvatar(id)) return <img className={className} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', ...style }} src={id} width={size} height={size} alt="Reviewer photo" />
   const look = findLook(id)
   return (
     <svg className={className} style={style} width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Illustrated avatar" focusable="false">

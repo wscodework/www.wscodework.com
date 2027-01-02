@@ -1,4 +1,6 @@
 ﻿@import "tailwindcss";
+/* dark: styles apply only under a .dark class, never from the visitor's device theme (the site is light only) */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root { font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #eef3f8; background: #080c12; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }

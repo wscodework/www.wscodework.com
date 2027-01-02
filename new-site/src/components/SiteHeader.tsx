@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { motion } from 'motion/react'
@@ -12,12 +12,19 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const [pill, setPill] = useState<Pill>(null)
   const [visible, setVisible] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
   const home = pathname === '/'
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24)
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
   // The pill glides between links; the first appearance (from hidden) jumps straight to the link and fades in.
   const show = (el: HTMLElement) => { setPill({ x: el.offsetLeft, y: el.offsetTop, width: el.offsetWidth, height: el.offsetHeight, glide: visible }); setVisible(true) }
   const hide = () => setVisible(false)
-  return <header className="site-header">
+  return <header className={'site-header' + (scrolled || open ? ' is-scrolled' : '')}>
     <div className="shell header-inner">
       <Link to="/" className="brand" aria-label="WSCodeWork home" onClick={() => setOpen(false)}><BrandMark className="brand-symbol" /><span>WSCodeWork<span className="brand-dot">.</span></span></Link>
       <nav className={open ? 'main-nav is-open' : 'main-nav'} aria-label="Main navigation" onMouseLeave={hide}>

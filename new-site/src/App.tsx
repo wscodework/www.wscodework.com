@@ -4,12 +4,16 @@ import { MotionConfig } from 'motion/react'
 import { lazy, Suspense, useEffect } from 'react'
 import { PageTransition } from './components/PageTransition'
 import { SiteHeader } from './components/SiteHeader'
+import { WhatsAppButton } from './components/WhatsAppButton'
+import { ScrollIndicator } from './components/ScrollIndicator'
 import { HomePage } from './pages/HomePage'
 import AuroraBackgroundDemo from './components/aurora-background-demo'
 const ProjectPage = lazy(() => import('./pages/ProjectPage').then((m) => ({ default: m.ProjectPage })))
 const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })))
 const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })))
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })))
 const StudioFooter = lazy(() => import('./components/StudioFooter').then((m) => ({ default: m.StudioFooter })))
 const ThreeDMarqueeDemo = lazy(() => import('./components/3d-marquee-demo'))
@@ -37,6 +41,8 @@ function SiteRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/work/:slug" element={<ProjectPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/admin" element={<AdminPage />} />
@@ -44,6 +50,8 @@ function SiteRoutes() {
       </Routes>
     </Suspense></ErrorBoundary>
     <ErrorBoundary fallback={null}><Suspense fallback={<div className="footer-fallback" aria-hidden="true" />}><StudioFooter /></Suspense></ErrorBoundary>
+    <WhatsAppButton />
+    <ScrollIndicator />
   </>
 }
 

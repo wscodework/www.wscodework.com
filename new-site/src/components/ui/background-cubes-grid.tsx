@@ -251,10 +251,10 @@ function createIsometricScene(
   let lastEnergy = 0;
 
   // Listen on window so content placed above the canvas does not block ripples.
-  const onPointerMove = (e: PointerEvent) => {
+  const moveTo = (clientX: number, clientY: number) => {
     const rect = container.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-    const ny = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = -((clientY - rect.top) / rect.height) * 2 + 1;
     if (Math.abs(nx) > 1 || Math.abs(ny) > 1) {
       target = null;
       brushAt = null;
@@ -268,6 +268,12 @@ function createIsometricScene(
     idleTime = 0;
     quietTime = 0;
     autoMode = false;
+  };
+  const onPointerMove = (e: PointerEvent) => moveTo(e.clientX, e.clientY);
+  // Touch screens: a finger sliding over the field (even while the page scrolls) or a tap makes ripples too.
+  const onTouch = (e: TouchEvent) => {
+    const t = e.touches[0];
+    if (t) moveTo(t.clientX, t.clientY);
   };
 
   // Drag the brush along the path the pointer travelled since the last frame.
@@ -383,10 +389,14 @@ function createIsometricScene(
   const observer = new ResizeObserver(resize);
   observer.observe(container);
   window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("touchstart", onTouch, { passive: true });
+  window.addEventListener("touchmove", onTouch, { passive: true });
 
   const dispose = () => {
     observer.disconnect();
     window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("touchstart", onTouch);
+    window.removeEventListener("touchmove", onTouch);
     geometry?.dispose();
     material.dispose();
     renderer.dispose();

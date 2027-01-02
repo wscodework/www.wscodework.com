@@ -85,6 +85,7 @@ export function StudioFooter({ forceWebgl = false }: { forceWebgl?: boolean }) {
           <h3>{site.footer.explore}</h3>
           <ul>
             {site.navigation.map(([label, href]) => <li key={label}><a className="sf-link" href={'/' + href}><span>{label}</span><ArrowUpRight size={15} /></a></li>)}
+            <li><Link className="sf-link" to="/about"><span>About the founders</span><ArrowUpRight size={15} /></Link></li>
             <li><Link className="sf-link" to="/contact"><span>Contact</span><ArrowUpRight size={15} /></Link></li>
             <li><Link className="sf-link" to="/review"><span>Leave a review</span><ArrowUpRight size={15} /></Link></li>
           </ul>
@@ -105,6 +106,7 @@ export function StudioFooter({ forceWebgl = false }: { forceWebgl?: boolean }) {
 
     <div className="shell sf-bottom">
       <span>© {year} WSCodeWork</span>
+      <Link className="sf-legal" to="/privacy">Privacy policy</Link>
       <button type="button" className="sf-top-btn" onClick={() => scrollToTarget(0)}>{site.footer.top}<span><ArrowUp size={16} /></span></button>
     </div>
   </footer>
