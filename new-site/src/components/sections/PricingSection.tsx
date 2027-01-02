@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowUpRight, Check } from 'lucide-react'
 import { pricing, pricingLive } from '../../content/pricing'
-import { site } from '../../content/site'
 import { currencies, detectCurrency, formatPrice, loadRates, type CurrencyCode, type Rates } from '../../lib/currency'
 
 const fallback: Rates = { live: false, rates: { USD: 1, PKR: 280, GBP: 0.79, EUR: 0.92, AED: 3.67, SAR: 3.75, CAD: 1.36, AUD: 1.52 } }
@@ -48,8 +47,7 @@ export function PricingSection() {
           <Link className="pricing-cta" to="/contact">{plan.priceUsd === null ? pricing.ctaCustom : pricing.cta} <ArrowUpRight size={16} /></Link>
         </motion.li>)}
       </ul>
-      <p className="pricing-note">{pricing.note} {loaded && !loaded.live && 'Live rates could not be loaded, so these amounts are rough estimates.'} <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Rates by Exchange Rate API</a></p>
-      <p className="pricing-alt"><a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{pricing.whatsapp} <ArrowUpRight size={16} /></a></p>
+      <p className="pricing-note">{pricing.note} {loaded && !loaded.live && 'Live rates could not be loaded, so these amounts are rough estimates.'}</p>
     </div>
   </section>
 }

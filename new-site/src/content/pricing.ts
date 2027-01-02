@@ -17,7 +17,6 @@ export const pricing = {
   note: 'Converted from US dollars at the latest exchange rate, rounded to a tidy number. Your written quote is confirmed in the currency you prefer.',
   cta: 'Ask for a quote',
   ctaCustom: 'Request a custom quote',
-  whatsapp: 'Or message us on WhatsApp',
   plans: [
     {
       name: 'Starter',

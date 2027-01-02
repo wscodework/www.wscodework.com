@@ -47,17 +47,15 @@ export async function loadRates(signal?: AbortSignal): Promise<Rates> {
     const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null') as { at: number; rates: Record<CurrencyCode, number> } | null
     if (cached && Date.now() - cached.at < MAX_AGE) return { rates: cached.rates, live: true }
   } catch { /* ignore a broken cache */ }
-  const sources: Array<() => Promise<Record<string, number> | undefined>> = [
-    async () => {
-      const response = await fetch('https://open.er-api.com/v6/latest/USD', { signal })
-      const data = await response.json() as { result?: string; rates?: Record<string, number> }
-      return data.result === 'success' ? data.rates : undefined
-    },
-    async () => {
-      const response = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json', { signal })
-      const data = await response.json() as { usd?: Record<string, number> }
-      return data.usd ? Object.fromEntries(Object.entries(data.usd).map(([key, value]) => [key.toUpperCase(), value])) : undefined
-    },
+  const fromUrl = (url: string) => async (): Promise<Record<string, number> | undefined> => {
+    const response = await fetch(url, { signal })
+    const data = await response.json() as { usd?: Record<string, number> }
+    return data.usd ? Object.fromEntries(Object.entries(data.usd).map(([key, value]) => [key.toUpperCase(), value])) : undefined
+  }
+  // Open rates (CC0, no attribution needed), with a second address in case the first is unreachable.
+  const sources = [
+    fromUrl('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json'),
+    fromUrl('https://latest.currency-api.pages.dev/v1/currencies/usd.json'),
   ]
   for (const source of sources) {
     try {

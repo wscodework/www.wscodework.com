@@ -43,7 +43,7 @@ export const privacy = {
       items: [
         'Vercel hosts the website.',
         'Supabase stores reviews and provides secure sign in for our administrators.',
-        'If the pricing section is shown, your browser asks an exchange rate service (open.er-api.com, or jsDelivr as a backup) for current rates. It sees your IP address like any website you visit. The rates are saved in your browser for 12 hours.',
+        'If the pricing section is shown, your browser asks a free exchange rate service (served through jsDelivr or Cloudflare Pages) for current rates. It sees your IP address like any website you visit. The rates are saved in your browser for 12 hours.',
         'Google Analytics measures visits. Google Fonts supplies the typefaces, so your browser contacts Google when a page loads.',
         'Your email provider handles inquiries you send us.',
       ],
